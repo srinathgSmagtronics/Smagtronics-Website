@@ -1,148 +1,2166 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SmagRack — Intelligent Rack Power Distribution</title>
-  <link rel="stylesheet" href="assets.css">
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smagtronics | SmagRack Intelligent Rack Power Distribution for System Integrators &amp; Enterprise Data Centers</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Lead Capture & Document Download Modal -->
+  <div id="docModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeDocModal(event)">
+    <div class="max-w-lg w-full bg-white border border-slate-200 rounded-xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="docModalTag" class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300"></span>
+          <h3 id="docModalTitle" class="text-lg font-bold text-[#05162A] mt-2"></h3>
+        </div>
+        <button type="button" onclick="closeDocModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p id="docModalDesc" class="text-xs text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-3 rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1" id="docModalHighlights"></div>
 
-<body>
-
-<header>
-  <div class="container header-grid">
-    <div style="display:flex; align-items:center; gap:12px;">
-      <img src="static/smagtronics_logo.png" style="height:36px;">
-      <strong>SmagRack</strong>
+      <form id="docLeadForm" onsubmit="submitDocLead(event)" class="mt-4 space-y-3 border-t border-slate-200 pt-4">
+        <div class="text-xs font-bold text-[#05162A]">Enter your details to unlock this download &amp; notify <span class="text-[#C27024]">sales@smagtronics.com</span></div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input id="leadName" type="text" required placeholder="e.g. Rajesh Kumar" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#05162A]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Work Email *</label>
+            <input id="leadEmail" type="email" required placeholder="name@company.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#05162A]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Company / Organization *</label>
+          <input id="leadCompany" type="text" required placeholder="System Integrator / Data Center / OEM" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#05162A]" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Message / Project Requirement *</label>
+          <textarea id="leadMsg" rows="2" required placeholder="Share rack count, server type (e.g. H200 / B200), or timeline..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#05162A]"></textarea>
+        </div>
+        <div id="docLeadSuccess" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900"></div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeDocModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">Cancel</button>
+          <button type="submit" id="docModalDownloadBtn" class="px-4 py-2 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white text-xs font-semibold">Send Lead &amp; Download Document</button>
+        </div>
+      </form>
     </div>
-
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="smagwell.html">SmagWell</a>
-      <a href="smagrack.html">SmagRack</a>
-    </nav>
   </div>
-</header>
 
-<section class="hero-visual" style="background-image:url('images/datacentre-hero.png');">
+  <!-- Leader Profile & Photo Upload Modal -->
+  <div id="leaderModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLeaderModal(event)">
+    <div class="max-w-lg w-full bg-white border border-slate-200 rounded-xl p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between">
+        <div>
+          <span id="leaderModalRoleBadge" class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300"></span>
+          <h3 class="text-lg font-bold text-[#05162A] mt-2">Update Leadership Profile</h3>
+        </div>
+        <button type="button" onclick="closeLeaderModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="leaderForm" onsubmit="saveLeaderProfile(event)" class="space-y-3.5 mt-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Portrait Photograph</label>
+          <input type="file" id="leaderPhotoInput" accept="image/*" onchange="previewLeaderPhoto(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#05162A] file:text-white hover:file:bg-[#0B2340]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+          <input type="text" id="leaderNameInput" placeholder="Enter full name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#05162A]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Experience &amp; Domain</label>
+          <input type="text" id="leaderExpInput" placeholder="e.g. 20+ Years in Switchgear, SCADA & Power Electronics" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#05162A]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Academic &amp; Technical Credentials</label>
+          <input type="text" id="leaderCredInput" placeholder="e.g. B.E. Electrical, ISO 9001 Lead Auditor" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#05162A]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Executive Bio / Responsibility</label>
+          <textarea id="leaderBioInput" rows="3" placeholder="Brief summary of leadership track record and accountability..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#05162A]"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeLeaderModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white text-xs font-semibold">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-  <div class="hero-overlay">
-    <div class="container">
-      <h1>SmagRack Intelligent Power Distribution Units</h1>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            corp: {
+              navy: '#05162A',
+              navyLight: '#0B2340',
+              copper: '#C27024',
+              copperDark: '#9A5618',
+              slateBg: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .corp-shadow {
+      box-shadow: 0 4px 24px -4px rgba(5, 22, 42, 0.08), 0 1px 4px -1px rgba(5, 22, 42, 0.04);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-slate-900 overflow-x-hidden">
 
-      <p>
-        Industrial-grade rack power distribution engineered for telecom,
-        enterprise IT and mission-critical data centre environments.
-      </p>
-
-      <div style="margin-top:30px;">
-        <a class="btn btn-primary" href="products/smagrack/Lite/index.html">
-          Explore Lite Series
-        </a>
-
-        <a class="btn btn-outline" href="products/smagrack/entreprise/index.html">
-          Explore Enterprise Series
-        </a>
-
-        <a class="btn btn-outline" href="products/smagrack/selector.html">
-          Launch Variant Selector
-        </a>
+  <!-- Executive Top Bar -->
+  <div class="bg-[#05162A] text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="font-medium text-amber-400">Made in India · Chennai Engineering &amp; Manufacturing</span>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <span class="hidden sm:inline text-slate-300">ISO/IEC 62052-21 (±1%) · UL489 · IEC/EN 60950-1 · BIS/ISI</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:sales@smagtronics.com" class="hover:text-white transition-colors font-mono">sales@smagtronics.com</a>
+        <button type="button" onclick="openDemoModal()" class="text-amber-400 hover:text-amber-300 font-semibold underline">Partner &amp; SI Desk &rarr;</button>
       </div>
     </div>
   </div>
 
-</section>
+  <!-- Corporate Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-2.5">
+        <a href="#top" class="flex items-center gap-3.5 shrink-0">
+          <img src="assets/Smagtronics Logo PNG_1.webp" alt="Smagtronics Smart Automation Group" class="h-12 w-auto rounded-md object-contain bg-[#05162A] px-2 py-1" />
+          <div class="hidden xl:block border-l border-slate-200 pl-3.5 whitespace-nowrap">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#05162A]">SmagRack Power Division</div>
+            <div class="text-[11px] text-slate-500">Enterprise &amp; Cleanroom iPDUs</div>
+          </div>
+        </a>
 
-<section class="container">
-  <h2>Product Families</h2>
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] font-medium text-slate-700 whitespace-nowrap">
+          <a href="#portfolio" class="hover:text-[#05162A] transition-colors">Portfolio</a>
+          <a href="#smart-rack" class="hover:text-[#05162A] transition-colors">H200 &amp; Smart Racks</a>
+          <a href="#benchmark" class="hover:text-[#05162A] transition-colors">Benchmark</a>
+          <a href="#downloads" class="hover:text-[#05162A] transition-colors">Certs &amp; Docs</a>
+          <a href="#selector" class="hover:text-[#05162A] transition-colors">Configurator</a>
+          <a href="#telemetry" class="hover:text-[#05162A] transition-colors">API &amp; Logs</a>
+        </nav>
 
-  <div class="grid-2">
-
-    <div class="card">
-      <h3>Lite Series</h3>
-      <a class="btn btn-outline" href="products/smagrack/Lite/index.html">
-        View Lite Models
-      </a>
-      <p>Optimised for telecom racks and control panels.</p>
-      <ul>
-        <li>Input-level metering</li>
-        <li>Master ON/OFF switching</li>
-        <li>Single NIC</li>
-        <li>Single & Three Phase options</li>
-      </ul>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="openDemoModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white font-semibold text-[13px] whitespace-nowrap transition-colors shadow-sm">
+            <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i>
+            <span>Request Eval / RFQ</span>
+          </button>
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Enterprise Series</h3>
-      <a class="btn btn-outline" href="products/smagrack/entreprise/index.html">
-          View Enterprise Models
-      </a>
-      <p>Designed for data centres and critical infrastructure.</p>
-      <ul>
-        <li>Outlet-level metering</li>
-        <li>Per-outlet switching (mandatory)</li>
-        <li>Dual NIC</li>
-        <li>SNMPv3, Modbus TCP, REST API</li>
-      </ul>
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5">
+      <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Power Portfolio</a>
+      <a href="#smart-rack" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">H200 &amp; Smart Racks</a>
+      <a href="#benchmark" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Tier-1 Benchmark</a>
+      <a href="#downloads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Certificates &amp; Docs</a>
+      <a href="#selector" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Configurator</a>
+      <a href="#deployments" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Deployments</a>
+      <a href="#leadership" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Leadership</a>
+      <a href="#expos" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-[#C27024] hover:bg-amber-50">Expos 2027 (ELECRAMA &amp; DC Expo)</a>
+      <a href="#telemetry" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">API &amp; Logs</a>
+      <button type="button" onclick="toggleMobileMenu(); openDemoModal();" class="w-full mt-2 px-4 py-2.5 rounded-lg bg-[#05162A] text-white font-semibold text-sm">Request Evaluation / RFQ</button>
     </div>
+  </header>
 
+  <!-- Executive Navy Hero Section -->
+  <section id="top" class="bg-[#05162A] text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/10 border border-white/15 text-xs font-medium text-amber-300 tracking-wide uppercase">
+            <span>Intelligent Rack Power Distribution</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.18]">
+            Enterprise-Grade Rack Power. Engineered for Data Centers &amp; Semiconductor Fabs.
+          </h1>
+
+          <p class="text-base text-slate-300 leading-relaxed max-w-xl">
+            <strong class="text-white">SmagRack iPDUs</strong> deliver utility-grade <strong class="text-white">±1% ISO/IEC 62052-21</strong> metering, per-outlet switching with boot sequencing, hot-swappable <strong class="text-white">Cortex A-5</strong> dual-Gigabit controllers, and <strong class="text-white">Redfish / SNMPv3 / HTTPS REST API</strong>—giving System Integrators and facility owners a proven, locally supported alternative to legacy Tier-1 vendors.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#selector" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-sm shadow-sm transition-colors">
+              <i data-lucide="sliders" class="w-4 h-4"></i>
+              <span>Configure iPDU Specification</span>
+            </a>
+            <button type="button" onclick="openDemoModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/20 transition-colors">
+              <i data-lucide="building-2" class="w-4 h-4 text-amber-300"></i>
+              <span>Request Evaluation Unit</span>
+            </button>
+          </div>
+
+          <!-- Executive Trust Bar -->
+          <div class="grid grid-cols-3 gap-5 pt-6 border-t border-slate-700/70">
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-white font-mono">±1%</div>
+              <div class="text-xs text-slate-300 mt-0.5">ISO/IEC 62052-21 Metering</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-amber-400 font-mono">42 Units</div>
+              <div class="text-xs text-slate-300 mt-0.5">Single Daisy-Chain Cascade</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-white font-mono">2 + 3 Yr</div>
+              <div class="text-xs text-slate-300 mt-0.5">Warranty &amp; India AMC</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Real Deployment Visual -->
+        <div class="lg:col-span-6">
+          <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl">
+            <img src="assets/1000400587.jpg" alt="SmagRack vertical iPDUs deployed in 42U data center server racks" class="w-full h-[350px] sm:h-[410px] object-cover" />
+            <div class="bg-[#0B2340] px-5 py-4 border-t border-slate-700 grid grid-cols-3 gap-4 text-xs">
+              <div>
+                <div class="text-slate-400 uppercase font-mono text-[10px]">Controller</div>
+                <div class="font-semibold text-white mt-0.5">Hot-Swap Cortex A-5</div>
+              </div>
+              <div>
+                <div class="text-slate-400 uppercase font-mono text-[10px]">Protection</div>
+                <div class="font-semibold text-amber-300 mt-0.5">UL489 (5 / 10 kAIC)</div>
+              </div>
+              <div>
+                <div class="text-slate-400 uppercase font-mono text-[10px]">Protocols</div>
+                <div class="font-semibold text-white mt-0.5">Redfish · SNMPv3 · REST</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Business-Value Strip (Top-Level Buyer Confidence) -->
+  <section id="exec-value" class="bg-white border-b border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#05162A] text-amber-300 flex items-center justify-center shrink-0 font-bold text-sm">01</div>
+          <div>
+            <div class="text-sm font-bold text-[#05162A]">4–6 Week India Lead Time</div>
+            <p class="text-xs text-slate-600 mt-0.5">Built in Chennai with rapid build-to-order delivery—eliminating 12–16 week import delays.</p>
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#05162A] text-amber-300 flex items-center justify-center shrink-0 font-bold text-sm">02</div>
+          <div>
+            <div class="text-sm font-bold text-[#05162A]">Turnkey Smart Systems</div>
+            <p class="text-xs text-slate-600 mt-0.5">Aggregators, STS/ATS, iPDUs &amp; Smart Racks integrated for InRow DC, Micro DC &amp; OCP/OPC.</p>
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#05162A] text-amber-300 flex items-center justify-center shrink-0 font-bold text-sm">03</div>
+          <div>
+            <div class="text-sm font-bold text-[#05162A]">Tier-1 Parity + Custom OEM</div>
+            <p class="text-xs text-slate-600 mt-0.5">Full spec parity with APC &amp; enLogic, plus custom cord lengths, hybrid outlets &amp; chassis builds.</p>
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#C27024] text-white flex items-center justify-center shrink-0 font-bold text-sm">04</div>
+          <div>
+            <div class="text-sm font-bold text-[#05162A]">5-Year Lifecycle Assurance</div>
+            <p class="text-xs text-slate-600 mt-0.5">20-yr power heritage, 99.999% SLA, 2-Yr Warranty + 3-Yr AMC &amp; 24&times;7 India engineering desk.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Environmental Monitoring IoT (Smag_Aggregator) & Turnkey Data Centre Formations -->
+  <section id="smag-aggregator" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold uppercase tracking-wider mb-3">
+            Environmental Monitoring IoT &middot; Smag_Aggregator
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">Smag_Aggregator &amp; Complete Modular Data Centre Solutions</h2>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">Beyond individual iPDUs, <strong>Smagtronics</strong> delivers the unified <strong>Smag_Aggregator</strong> IoT platform—connecting power distribution, transfer switches (ATS/STS), rack temperature/humidity/airflow sensors, smart door locks, water-leak detection, and CCTV/NVR monitoring into one pane of glass across <strong>In-Row DC</strong>, <strong>Micro DC</strong>, <strong>Hot/Cold Aisle Containment</strong>, and <strong>OCP Racks</strong>.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-[#05162A]">Up to 42 PDUs / Aggregator</span>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">SNMPv3 &middot; Redfish &middot; REST &middot; OPC-UA</span>
+        </div>
+      </div>
+
+      <!-- 4 Indicative Solution Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col corp-shadow">
+          <div class="h-44 bg-white p-3 flex items-center justify-center border-b border-slate-100">
+            <img src="assets/indicative_inrow_dc.png" alt="Indicative In-Row Data Centre" class="max-h-full w-auto object-contain" />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-[#05162A]">Indicative Concept &middot; 01</span>
+              <h3 class="text-sm font-bold text-[#05162A] mt-2">In-Row Data Centre (In-Row DC)</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Multi-rack 43U rows with SmagRack iPDUs, proposed 2&times;60 kW UPS integration, in-row cooling, liquid-cooling readiness, CCTV/NVR &amp; Smag_Aggregator telemetry.</p>
+            </div>
+            <button type="button" onclick="openDemoWithSku('In-Row DC Turnkey + Smag_Aggregator')" class="mt-3 text-left text-xs font-semibold text-[#C27024] hover:text-[#05162A]">Inquire In-Row DC &rarr;</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col corp-shadow">
+          <div class="h-44 bg-white p-3 flex items-center justify-center border-b border-slate-100">
+            <img src="assets/indicative_micro_dc.png" alt="Indicative Micro Data Centre" class="max-h-full w-auto object-contain" />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-[#05162A]">Indicative Concept &middot; 02</span>
+              <h3 class="text-sm font-bold text-[#05162A] mt-2">Micro Data Centre (Micro DC)</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Self-contained compact 19-inch cabinet with integrated UPS, 90 CFM cooling, smart numeric/card locks, LED lighting, temp/humidity sensors &amp; front monitoring display.</p>
+            </div>
+            <button type="button" onclick="openDemoWithSku('Micro DC Cabinet + Smag_Aggregator')" class="mt-3 text-left text-xs font-semibold text-[#C27024] hover:text-[#05162A]">Inquire Micro DC &rarr;</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col corp-shadow">
+          <div class="h-44 bg-white p-3 flex items-center justify-center border-b border-slate-100">
+            <img src="assets/indicative_aisle_containment.png" alt="Indicative Hot Aisle / Cold Aisle Containment" class="max-h-full w-auto object-contain" />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-[#05162A]">Indicative Concept &middot; 03</span>
+              <h3 class="text-sm font-bold text-[#05162A] mt-2">Hot / Cold Aisle Containment</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Engineered airflow segregation with transparent panels, access doors, multi-point hot-vs-cold &Delta;T comparison via Smag_Aggregator, electronic locks &amp; CCTV.</p>
+            </div>
+            <button type="button" onclick="openDemoWithSku('Hot/Cold Aisle Containment + Smag_Aggregator')" class="mt-3 text-left text-xs font-semibold text-[#C27024] hover:text-[#05162A]">Inquire Containment &rarr;</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#05162A] text-white border border-slate-800 p-5 flex flex-col justify-between corp-shadow">
+          <div>
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-white/10 text-amber-300">Smag_Aggregator IoT Hub</span>
+            <h3 class="text-base font-bold text-white mt-2">OCP Racks &amp; Unified IoT Control</h3>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Supports mixed 21&Prime; OCP ORv3 &amp; 19&Prime; EIA racks alongside legacy facilities—aggregating every sensor, transfer switch, and iPDU into a single industrial gateway:</p>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-200">
+              <li>&bull; <strong>Power:</strong> iPDUs, FloorPDU, ATS/STS</li>
+              <li>&bull; <strong>Environment:</strong> Temp (&Delta;T), RH, Airflow, Leak</li>
+              <li>&bull; <strong>Security:</strong> Numeric/Card Locks &amp; CCTV/NVR</li>
+              <li>&bull; <strong>Protocols:</strong> REST, Redfish, Modbus, OPC-UA</li>
+            </ul>
+          </div>
+          <a href="#smart-rack" class="mt-4 inline-flex items-center text-xs font-semibold text-amber-300 hover:text-white">Size Your Smart Rack BOM &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Integrators & Enterprise End Users Section -->
+  <section id="solutions" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#C27024]">Built for B2B Procurement &amp; Turnkey Delivery</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A] mt-2">Confidence for System Integrators &amp; Facility Directors</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          We eliminate the integration bottlenecks, multi-month import lead times, and rigid SKU matrices that delay data center and semiconductor fab commissioning.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- System Integrators -->
+        <div class="rounded-xl bg-white border border-slate-200 p-7 corp-shadow flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#C27024]">For System Integrators &amp; MEP Consultants</span>
+                <h3 class="text-xl font-bold text-[#05162A] mt-1">Win Tenders Faster. Integrate Without Middleware.</h3>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-[#C27024] shrink-0">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] mt-0.5 shrink-0"></i><span><strong>Direct DCIM Compatibility:</strong> Native Redfish DMTF, SNMPv3, Modbus TCP, JSON-RPC, and HTTPS <code class="text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">:8443/api/v1</code> REST endpoints.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] mt-0.5 shrink-0"></i><span><strong>Reduced Switch-Port BOM:</strong> Cascade up to 42 iPDUs over a single Ethernet daisy-chain, plus Dual-NIC ports for isolated SI/tenant VLANs.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] mt-0.5 shrink-0"></i><span><strong>Zero SKU Sprawl:</strong> 4-in-1 hybrid outlets (C13/C15/C19/C21) and 180° tool-less cord orientation adapt to last-minute rack changes.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] mt-0.5 shrink-0"></i><span><strong>Pre-Verified Compliance:</strong> Supplied with ISO/IEC 62052-21 (±1%) test reports, UL489/BIS breakers, and CE/IEC 60950-1 documentation.</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('SI-PARTNER-TENDER-PACK')" class="w-full py-3 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white font-semibold text-sm transition-colors">
+            Request SI Partner Pricing &amp; Tender Pack &rarr;
+          </button>
+        </div>
+
+        <!-- Enterprise End Users -->
+        <div class="rounded-xl bg-white border border-slate-200 p-7 corp-shadow flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-700">For Data Centers, Semiconductor Fabs &amp; Telecom</span>
+                <h3 class="text-xl font-bold text-[#05162A] mt-1">Continuous Uptime. Audit-Grade Visibility.</h3>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700 shrink-0">
+                <i data-lucide="server" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] mt-0.5 shrink-0"></i><span><strong>Hot-Swap Controller Module:</strong> Replace the Cortex A-5 telemetry module tool-lessly in seconds without interrupting rack power.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] mt-0.5 shrink-0"></i><span><strong>Inrush &amp; Fault Protection:</strong> Configurable per-outlet boot sequencing, 10× inrush tolerance, and temperature-stable hydraulic-magnetic breakers.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] mt-0.5 shrink-0"></i><span><strong>Cleanroom &amp; Audit Ready:</strong> Built-in <code class="text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">.jsonl</code> Log Recorder, Syslog, RADIUS/LDAP(S), and 4× digital ports for temp, humidity, door, leak &amp; smoke.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] mt-0.5 shrink-0"></i><span><strong>5-Year Lifecycle Support:</strong> Manufactured in Chennai with 2-year standard warranty + 3-year AMC and 24/7 direct engineering support.</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('END-USER-EVAL-UNIT')" class="w-full py-3 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-sm transition-colors">
+            Request Facility Evaluation Unit &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20-Year Heritage & Complete Data Centre Power Path Portfolio -->
+  <section id="portfolio" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#C27024] mb-2">20 Years of Power Engineering Heritage</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">Complete Data Centre Power Path &amp; Rack Infrastructure</h2>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">Backed by two decades of mission-critical power automation across utilities, oil &amp; gas, rail, and defence (HV/LV switchgear C&amp;I, SCADA/RTU/IoT, IEEE 1588 PTP, IEC 61850/DNP3/Modbus/REST), Smagtronics delivers end-to-end rack and floor power distribution engineered for 99.999% uptime.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-[#05162A]">20-Yr Power Heritage</span>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">99.999% Target Uptime</span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">2-Yr Warranty + 3-Yr AMC</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between corp-shadow">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded bg-[#05162A] text-amber-300">01 · Rack Power</span>
+              <span class="text-xs font-semibold text-slate-500">Lite / Pro / Enterprise</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#05162A]">SmagRack iPDU</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">1Ø &amp; 3Ø intelligent rack PDUs up to 63A/64A in 0U vertical or 1U horizontal form factors with per-outlet metering (&plusmn;1% ISO/IEC 62052-21) and remote switching.</p>
+            <ul class="mt-3 space-y-1 text-xs text-slate-700">
+              <li>&bull; SNMPv3, HTTPS, Modbus TCP, REST API, Redfish</li>
+              <li>&bull; Outlet sequencing, groups &amp; environmental sensors</li>
+            </ul>
+          </div>
+          <a href="#selector" class="mt-4 inline-flex items-center text-xs font-semibold text-[#C27024] hover:text-[#05162A]">Configure iPDU SKU &rarr;</a>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between corp-shadow">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded bg-[#05162A] text-amber-300">02 · High Capacity</span>
+              <span class="text-xs font-semibold text-slate-500">32A – 400A</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#05162A]">SmagRack FloorPDU</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">3Ø, 380–415V floor-standing power distribution up to 400A with up to 24 &times; IEC C13/C19 plus hardwired feeders, integrated MCB/GFCI/SPD protection.</p>
+            <ul class="mt-3 space-y-1 text-xs text-slate-700">
+              <li>&bull; Per-phase &amp; per-circuit branch metering</li>
+              <li>&bull; Dual-feed &amp; N+1 redundancy options with SNMP/REST</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('SmagRack-FloorPDU-400A')" class="mt-4 inline-flex items-center text-xs font-semibold text-[#C27024] hover:text-[#05162A] text-left">Request FloorPDU Spec &rarr;</button>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between corp-shadow">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded bg-[#05162A] text-amber-300">03 · Dual Source</span>
+              <span class="text-xs font-semibold text-emerald-700">&lt;10 ms Transfer</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#05162A]">SmagRack ATS</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Electromechanical Automatic Transfer Switch delivering dual-source redundancy (UPS + utility/generator) for single-corded critical IT loads.</p>
+            <ul class="mt-3 space-y-1 text-xs text-slate-700">
+              <li>&bull; 16A / 32A / 63A in 1U rack or standalone chassis</li>
+              <li>&bull; 0.001% transfer failure rate with remote telemetry</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('SmagRack-ATS-32A')" class="mt-4 inline-flex items-center text-xs font-semibold text-[#C27024] hover:text-[#05162A] text-left">Request ATS Datasheet &rarr;</button>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between corp-shadow">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded bg-[#05162A] text-amber-300">04 · Sub-Cycle</span>
+              <span class="text-xs font-semibold text-emerald-700">&lt;4 ms SCR</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#05162A]">SmagRack STS</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Solid-state SCR Thyristor Static Transfer Switch with zero crossover arcing, parallel N+1 stacking, and integrated maintenance bypass.</p>
+            <ul class="mt-3 space-y-1 text-xs text-slate-700">
+              <li>&bull; 1Ø / 3Ø models in 16A / 32A / 63A ratings</li>
+              <li>&bull; Seamless break-before-make sub-cycle source transfer</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('SmagRack-STS-63A')" class="mt-4 inline-flex items-center text-xs font-semibold text-[#C27024] hover:text-[#05162A] text-left">Request STS Spec &rarr;</button>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between corp-shadow md:col-span-2 lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-xs font-mono font-bold uppercase px-2.5 py-1 rounded bg-[#05162A] text-amber-300">05 · Passive Infrastructure</span>
+                <span class="text-xs font-semibold text-slate-500">6U &middot; 9U &middot; 12U &middot; 18U &middot; 27U &middot; 42U</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#05162A]">Turnkey Rack Enclosures &amp; Passive Accessories</h3>
+              <p class="text-xs text-slate-600 mt-1.5 max-w-2xl leading-relaxed">Complete physical rack ecosystem for System Integrators: server &amp; network cabinets (6U to 42U), vertical/horizontal cable management, fixed &amp; sliding shelves, blanking panels, fan trays, and copper grounding kits—all under one CE-certified vendor.</p>
+            </div>
+            <button type="button" onclick="downloadDoc('portfolio')" class="px-4 py-2.5 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white text-xs font-semibold shrink-0 transition-colors">
+              Download Full Portfolio PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI GPU Server (H200, B200, MI300X, OCP/OPC) & Smart Rack Infrastructure Readiness -->
+  <section id="smart-rack" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mb-8">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#C27024] mb-2">AI, High-Density &amp; Integrated Smart Systems</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">Why Next-Gen Servers (B200, H200, MI300X &amp; OCP/OPC) Demand Smart Racks</h2>
+        <p class="mt-2 text-slate-600 text-sm sm:text-base">Modern AI and industrial compute nodes draw <strong>10–14.3 kW per chassis</strong> and push racks to <strong>30–56+ kW</strong>. Without matched <strong>Smart Racks</strong>, <strong>3-Phase iPDUs</strong>, <strong>Transfer Switches (ATS/STS)</strong>, <strong>Telemetry Aggregators</strong>, and <strong>Environmental Sensors</strong>, facilities face breaker trips, hot-aisle recirculation, and thermal GPU throttling.</p>
+      </div>
+
+      <!-- 4-Server Power & Thermal Reality Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="rounded-xl bg-white border border-slate-200 p-4 corp-shadow">
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300">10U &middot; 8&times; Blackwell</span>
+          <h3 class="text-sm font-bold text-[#05162A] mt-2">NVIDIA DGX B200</h3>
+          <p class="text-xs text-slate-600 mt-1"><strong>~14.3 kW max</strong> (6&times; 3.3 kW 5+1 PSUs), <strong>1,550 CFM</strong> airflow &amp; <strong>48,794 BTU/hr</strong>. 3 nodes/rack = ~43 kW.</p>
+        </div>
+        <div class="rounded-xl bg-white border border-slate-200 p-4 corp-shadow">
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300">8U &middot; 8&times; Hopper</span>
+          <h3 class="text-sm font-bold text-[#05162A] mt-2">NVIDIA DGX / HGX H200</h3>
+          <p class="text-xs text-slate-600 mt-1"><strong>10.2 kW max</strong> (4+2 PSUs), <strong>1,105 CFM</strong>, <strong>38,557 BTU/hr</strong> &amp; 130.5 kg weight—requires 1200 mm deep racks.</p>
+        </div>
+        <div class="rounded-xl bg-white border border-slate-200 p-4 corp-shadow">
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300">6U/8U &middot; 8&times; OAM</span>
+          <h3 class="text-sm font-bold text-[#05162A] mt-2">AMD Instinct MI300X</h3>
+          <p class="text-xs text-slate-600 mt-1"><strong>4+4 &times; 3 kW CRPS</strong> PSUs, <strong>1.5 TB HBM3</strong> memory, 930 mm chassis depth &amp; 21 high-static fans.</p>
+        </div>
+        <div class="rounded-xl bg-white border border-slate-200 p-4 corp-shadow">
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#C27024] text-white">OCP ORv3 &amp; OPC-UA</span>
+          <h3 class="text-sm font-bold text-[#05162A] mt-2">OCP &amp; Industrial Edge</h3>
+          <p class="text-xs text-slate-600 mt-1"><strong>18–33 kW</strong> OCP ORv3 shelves (21"/19" mixed) &amp; industrial <strong>OPC-UA</strong> servers needing Micro DC + STS.</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: 3 Pillars of Server-to-Rack Matching -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rounded-xl bg-white border border-slate-200 p-5 corp-shadow">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold">01 · SERVER POWER PROFILE</span>
+              <span class="text-xs font-semibold text-slate-500">10.2 kW/Node &middot; 4+2 PSU Redundancy</span>
+            </div>
+            <h3 class="text-base font-bold text-[#05162A]">High-Density 3-Phase 415V &amp; A+B Feed Isolation</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">H200 servers require 200–240V AC locking cords across dual A+B power feeds (~28.3A per phase at 208V 3&Oslash;, or balanced across 415V 3&Oslash; Wye). SmagRack 32A/63A 3-Phase iPDUs deliver &plusmn;1% ISO/IEC 62052-21 phase-load balancing so one heavy training run never trips an upstream breaker.</p>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-5 corp-shadow">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold">02 · SMART RACK ARCHITECTURE</span>
+              <span class="text-xs font-semibold text-slate-500">1200 mm Depth &middot; Airflow Containment</span>
+            </div>
+            <h3 class="text-base font-bold text-[#05162A]">Heavy-Duty 42U Cabinets Built for 900 mm Chassis</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">At ~897 mm chassis depth and 130.5 kg per node, H200 clusters demand 1200 mm deep Smart Racks with reinforced static load rails, high-porosity perforated doors, zero-U vertical iPDU mounting channels, blanking panels to block hot-air recirculation, and optional &lt;4 ms STS / FloorPDU distribution.</p>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-5 corp-shadow">
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold">03 · ENVIRONMENTAL TELEMETRY</span>
+              <span class="text-xs font-semibold text-emerald-700">4-Sensor Bus + SNMPv3 / REST</span>
+            </div>
+            <h3 class="text-base font-bold text-[#05162A]">Proactive Thermal, Humidity, Door &amp; Leak Monitoring</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">With 1,105 CFM front-to-back airflow and 5&deg;C–30&deg;C operating limits, a cooling dip triggers GPU thermal throttling in seconds. SmagRack's 4-port environmental sensor bus monitors inlet/exhaust &Delta;T temperature, humidity (ESD protection), cabinet door access, and water leak/smoke—streaming instant SNMPv3 traps and REST alerts to DCIM.</p>
+          </div>
+        </div>
+
+        <!-- Right: Interactive H200 & Server Rack Sizing Calculator -->
+        <div class="lg:col-span-6 rounded-2xl bg-[#05162A] text-white p-6 sm:p-7 border border-slate-800 shadow-xl space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-amber-300">Interactive Sizing Tool</span>
+              <h3 class="text-lg font-bold text-white mt-0.5">Server-to-Smart-Rack &amp; iPDU Planner</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-white/10 text-[11px] font-mono text-emerald-300">Live BOM</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-2">1. Select Server Workload Profile</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" onclick="setServerProfile('b200_8')" data-srv="b200_8" class="srv-btn px-2.5 py-2 rounded-lg text-left text-xs border border-slate-700 bg-[#0B2340] text-slate-200 hover:border-slate-500">
+                <div>NVIDIA DGX B200</div>
+                <div class="text-[10px] text-slate-400">10U &middot; 14.3 kW max</div>
+              </button>
+              <button type="button" onclick="setServerProfile('h200_8')" data-srv="h200_8" class="srv-btn px-2.5 py-2 rounded-lg text-left text-xs border border-amber-400 bg-[#C27024] text-white font-semibold">
+                <div>DGX / HGX H200</div>
+                <div class="text-[10px] opacity-90">8U &middot; 10.2 kW max</div>
+              </button>
+              <button type="button" onclick="setServerProfile('mi300x')" data-srv="mi300x" class="srv-btn px-2.5 py-2 rounded-lg text-left text-xs border border-slate-700 bg-[#0B2340] text-slate-200 hover:border-slate-500">
+                <div>AMD MI300X 8-GPU</div>
+                <div class="text-[10px] text-slate-400">6U/8U &middot; 10.8 kW</div>
+              </button>
+              <button type="button" onclick="setServerProfile('ocp_opc')" data-srv="ocp_opc" class="srv-btn px-2.5 py-2 rounded-lg text-left text-xs border border-slate-700 bg-[#0B2340] text-slate-200 hover:border-slate-500">
+                <div>OCP ORv3 / OPC Edge</div>
+                <div class="text-[10px] text-slate-400">Shelf / Node &middot; 26.5 kW</div>
+              </button>
+              <button type="button" onclick="setServerProfile('h200_4')" data-srv="h200_4" class="srv-btn px-2.5 py-2 rounded-lg text-left text-xs border border-slate-700 bg-[#0B2340] text-slate-200 hover:border-slate-500">
+                <div>4-GPU H200 / AI</div>
+                <div class="text-[10px] text-slate-400">4U &middot; 5.6 kW max</div>
+              </button>
+              <button type="button" onclick="setServerProfile('std_2u')" data-srv="std_2u" class="srv-btn px-2.5 py-2 rounded-lg text-left text-xs border border-slate-700 bg-[#0B2340] text-slate-200 hover:border-slate-500">
+                <div>2U Enterprise Node</div>
+                <div class="text-[10px] text-slate-400">2U &middot; 1.2 kW max</div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-2">Deployment Architecture (Aggregators + Transfer Switch + iPDU)</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setArchMode('inrow')" data-arch="inrow" class="arch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#C27024] text-white">InRow DC</button>
+              <button type="button" onclick="setArchMode('micro')" data-arch="micro" class="arch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0B2340] border border-slate-700 text-slate-300">Micro DC</button>
+              <button type="button" onclick="setArchMode('ocp')" data-arch="ocp" class="arch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0B2340] border border-slate-700 text-slate-300">OCP / OPC</button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rackNodesInput" class="block text-xs font-semibold text-slate-300 mb-1.5">2. Servers per 42U Rack: <span id="rackNodesVal" class="text-amber-300 font-mono">3</span></label>
+              <input id="rackNodesInput" type="range" min="1" max="4" value="3" oninput="updateRackSizing()" class="w-full accent-[#C27024] cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-slate-400 font-mono mt-0.5"><span id="rackNodesMin">1</span><span id="rackNodesMax">4 max (32U)</span></div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">3. Feed Redundancy</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setRackRedundancy('2N')" data-red="2N" class="red-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C27024] text-white">A+B (2N)</button>
+                <button type="button" onclick="setRackRedundancy('N1')" data-red="N1" class="red-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0B2340] border border-slate-700 text-slate-300">N+1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#0B2340] border border-slate-700 p-4 space-y-3 text-xs">
+            <div class="grid grid-cols-3 gap-3 border-b border-slate-700 pb-3">
+              <div>
+                <div class="text-slate-400 text-[11px]">Peak Rack Load</div>
+                <div id="szTotalKw" class="text-lg font-bold font-mono text-amber-300">30.6 kW</div>
+              </div>
+              <div>
+                <div class="text-slate-400 text-[11px]">Heat Rejection</div>
+                <div id="szBtu" class="text-lg font-bold font-mono text-white">115.7k BTU/h</div>
+              </div>
+              <div>
+                <div class="text-slate-400 text-[11px]">Chassis Weight</div>
+                <div id="szWeight" class="text-lg font-bold font-mono text-emerald-300">391.4 kg</div>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Matched iPDU:</span><span id="szIpdu" class="font-semibold text-white text-right">2&times; SmagRack 63A 3-Ph 415V Enterprise (A+B)</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Smart Rack:</span><span id="szRack" class="font-semibold text-white text-right">42U &times; 800 &times; 1200 mm Heavy-Duty + Blanking Kit</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-400">Sensor Kit:</span><span id="szSensors" class="font-semibold text-emerald-300 text-right">2&times; Temp (&Delta;T), Humidity, Door &amp; Leak Bus</span></div>
+            </div>
+          </div>
+
+          <button type="button" onclick="requestSizedRackRfq()" class="w-full py-3 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-xs sm:text-sm transition-colors">
+            Request Matched Smart System BOM &amp; Quote &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Integrated Smart Systems: Aggregators + Transfer Switches + iPDUs -->
+      <div class="mt-10 grid md:grid-cols-3 gap-5">
+        <div class="rounded-xl bg-white border border-slate-200 p-5 corp-shadow">
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300">InRow DC + Smart Racks</span>
+          <h3 class="text-base font-bold text-[#05162A] mt-2">InRow Cooling &amp; Contained AI Rows</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Combines 1200 mm Smart Racks, dual 63A 3-Ph iPDUs, <strong>&lt;4 ms STS</strong>, and a <strong>SmagRack Aggregator</strong> unifying up to 42 PDUs and rack &Delta;T sensors into one DCIM stream.</p>
+        </div>
+        <div class="rounded-xl bg-white border border-slate-200 p-5 corp-shadow">
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300">Micro DC Turnkey</span>
+          <h3 class="text-base font-bold text-[#05162A] mt-2">Edge, Factory &amp; Branch Micro DC</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Self-contained 12U–42U Smart Cabinet with integrated cooling, <strong>ATS (&lt;10 ms) / STS (&lt;4 ms)</strong>, metered/switched iPDUs, and door/leak/smoke environmental alerts.</p>
+        </div>
+        <div class="rounded-xl bg-white border border-slate-200 p-5 corp-shadow">
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300">OCP &amp; OPC-UA Bridge</span>
+          <h3 class="text-base font-bold text-[#05162A] mt-2">Aggregators for OCP &amp; OPC Servers</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Protocol-translating <strong>Power Aggregators</strong> bridging iPDUs, transfer switches, and environmental buses over <strong>REST, Redfish, SNMPv3, Modbus TCP &amp; OPC-UA / IEC 61850</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Engineering Capabilities & Compliance Strip -->
+  <section id="capabilities" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Engineering Prowess &amp; Standards</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A] mt-2">Hardware Built to Tier-1 Technical Specifications</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6">
+          <div class="w-10 h-10 rounded-lg bg-[#05162A] text-amber-400 flex items-center justify-center mb-4">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#05162A]">Hot-Swap Cortex A-5</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Tool-less replaceable management module with 180° orientation for top or bottom cord entry, plus dual LED &amp; graphical oLED display in 8 languages.</p>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6">
+          <div class="w-10 h-10 rounded-lg bg-[#05162A] text-amber-400 flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#05162A]">Hydraulic-Magnetic Breakers</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">16A temperature-stable breakers (-40°C to 85°C), 5,000 A UL489 (10 kAIC optional), 10× inrush pulse tolerance, and 3,750 VAC dielectric strength.</p>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6">
+          <div class="w-10 h-10 rounded-lg bg-[#05162A] text-amber-400 flex items-center justify-center mb-4">
+            <i data-lucide="thermometer" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#05162A]">MIL-STD-202 &amp; Cleanroom</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">No-trip to MIL-STD-202 Method 204 at 100% load, -5 to 60°C operating range, and 4 RJ45 digital ports for temp, humidity, door, leak &amp; smoke.</p>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-6">
+          <div class="w-10 h-10 rounded-lg bg-[#05162A] text-amber-400 flex items-center justify-center mb-4">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#05162A]">24/7 India Support &amp; AMC</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">2-year standard warranty extendable by 3 years via AMC, backed by direct telephone and email engineering support from Chennai.</p>
+        </div>
+      </div>
+
+      <!-- Standards Strip -->
+      <div class="rounded-xl bg-[#05162A] text-white p-5 flex flex-wrap items-center justify-between gap-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Certified Compliance &amp; Test Standards:</span>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded bg-white/10 border border-white/15 text-xs font-mono text-white">IEC/EN 60950-1 (CE)</span>
+          <span class="px-3 py-1 rounded bg-white/10 border border-white/15 text-xs font-mono text-amber-300">ISO/IEC 62052-21 (±1%)</span>
+          <span class="px-3 py-1 rounded bg-white/10 border border-white/15 text-xs font-mono text-white">UL489 · IEC 60898-1</span>
+          <span class="px-3 py-1 rounded bg-white/10 border border-white/15 text-xs font-mono text-white">ISI / BIS Compliant</span>
+          <span class="px-3 py-1 rounded bg-white/10 border border-white/15 text-xs font-mono text-white">RoHS &amp; REACH</span>
+          <span class="px-3 py-1 rounded bg-white/10 border border-white/15 text-xs font-mono text-white">MIL-STD-202 Vibration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Families & Verified Datasheet Catalog -->
+  <section id="families" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#C27024]">SmagRack Product Portfolio</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A] mt-2">Enterprise, Lite &amp; Standard Rack PDUs</h2>
+        </div>
+        <div class="inline-flex rounded-lg bg-white p-1 border border-slate-200 self-start shadow-sm">
+          <button type="button" id="tabAll" onclick="setFamilyView('all')" class="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white transition-all">Compare Both</button>
+          <button type="button" id="tabEnterprise" onclick="setFamilyView('enterprise')" class="px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Enterprise Series</button>
+          <button type="button" id="tabLite" onclick="setFamilyView('lite')" class="px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Lite Series</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-10">
+        <!-- Enterprise Series Card -->
+        <div id="cardEnterprise" class="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col corp-shadow">
+          <div class="relative h-56 overflow-hidden bg-slate-100">
+            <img src="assets/1000400597.jpg" alt="SmagRack Enterprise Series Vertical iPDU in cleanroom data center" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded bg-[#05162A] text-amber-300 text-xs font-bold tracking-wide">ENTERPRISE iPDU SERIES</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <h3 class="text-xl font-bold text-[#05162A]">SmagRack Enterprise iPDU (1-Phase &amp; 3-Phase)</h3>
+              <p class="text-sm text-slate-600 mt-1">Input &amp; per-outlet metered, per-outlet switched with configurable boot sequencing for data centres and semiconductor fabs.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] shrink-0"></i><span><strong>±1% ISO/IEC 62052-21</strong> metering with test report supplied</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] shrink-0"></i><span><strong>Dual Ethernet (2× Gigabit)</strong> · Cascades up to 24–42 units</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] shrink-0"></i><span><strong>Redfish DMTF REST API</strong>, HTTPS, SNMPv3, Modbus TCP, RADIUS, LDAP(S)</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#047857] shrink-0"></i><span><strong>25 kVA (3-Ph 415V)</strong> or <strong>7.68 kVA (1-Ph 240V)</strong> · Up to 44 outlets</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="presetSelector('enterprise')" class="w-full py-2.5 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white font-semibold text-sm transition-colors">
+              Configure Enterprise Unit &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Lite & Analogue Series Card -->
+        <div id="cardLite" class="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col corp-shadow">
+          <div class="relative h-56 overflow-hidden bg-slate-100">
+            <img src="assets/1000400602.jpg" alt="SmagRack Lite Series Horizontal 1U Intelligent PDU" class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded bg-[#C27024] text-white text-xs font-bold tracking-wide">LITE &amp; STANDARD SERIES</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <h3 class="text-xl font-bold text-[#05162A]">SmagRack Lite iPDU &amp; Analogue Rack PDU</h3>
+              <p class="text-sm text-slate-600 mt-1">Streamlined power distribution for telecom racks, lab benches, edge closets, and non-intelligent 0U distribution.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#C27024] shrink-0"></i><span><strong>Lite iPDU:</strong> 16A/32A, input metering, master ON/OFF, Single NIC</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#C27024] shrink-0"></i><span><strong>Standard Analogue PDU:</strong> 32A, 24× C13 + 06× C19, 2-Pole 16A MCB</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#C27024] shrink-0"></i><span><strong>Rugged Aluminium / Steel</strong> 0U vertical (1600×55×58 mm) or 1U/2U</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#C27024] shrink-0"></i><span><strong>IEC 60309 / 60320</strong> industrial input &amp; CE/RoHS compliant build</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="presetSelector('lite')" class="w-full py-2.5 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-sm transition-colors">
+              Configure Lite Unit &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Datasheet Models Table -->
+      <div class="rounded-xl border border-slate-200 bg-white overflow-hidden corp-shadow">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-[#05162A] uppercase tracking-wider">Verified Datasheet Models &amp; Ordering Part Numbers</h3>
+          <span class="text-xs font-mono text-slate-500">Click Select to populate RFQ / Evaluation Form</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-[11px] font-mono uppercase text-slate-600">
+              <tr>
+                <th class="px-5 py-3.5">Part Number</th>
+                <th class="px-5 py-3.5">Input Supply</th>
+                <th class="px-5 py-3.5">Outlets</th>
+                <th class="px-5 py-3.5">Metering &amp; Accuracy</th>
+                <th class="px-5 py-3.5">Management &amp; Cascade</th>
+                <th class="px-5 py-3.5">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-800">
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-4 font-mono font-bold text-[#05162A]">SMG-IPDU-32A-3PH-024-A12-B12-MY-NY-OV</td>
+                <td class="px-5 py-4">3-Phase 415V · 25 kVA (34.8A/ph)</td>
+                <td class="px-5 py-4">(12) C13 + (12) C19 Hybrid</td>
+                <td class="px-5 py-4 text-[#047857] font-medium">±1% ISO/IEC 62052-21 · Per-Outlet</td>
+                <td class="px-5 py-4">2× GbE · Redfish, SNMPv3 · 24-unit</td>
+                <td class="px-5 py-4"><button type="button" onclick="openDemoWithSku('SMG-IPDU-32A-3PH-024-A12-B12-MY-NY-OV')" class="px-3 py-1.5 rounded-md bg-[#05162A] text-white hover:bg-[#0B2340] font-semibold text-xs transition-colors">Select</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-4 font-mono font-bold text-[#05162A]">SMG-IPDU-32A-1PH-044-A38-B6-MY-NY-OV</td>
+                <td class="px-5 py-4">1-Phase 200–240V · 32A (7.68 kVA)</td>
+                <td class="px-5 py-4">(38) C13 + (6) C19 (44 Total)</td>
+                <td class="px-5 py-4 text-[#047857] font-medium">±1% ISO/IEC 62052-21 · Per-Outlet</td>
+                <td class="px-5 py-4">Dual NIC (GbE+100M) · 42-unit</td>
+                <td class="px-5 py-4"><button type="button" onclick="openDemoWithSku('SMG-IPDU-32A-1PH-044-A38-B6-MY-NY-OV')" class="px-3 py-1.5 rounded-md bg-[#05162A] text-white hover:bg-[#0B2340] font-semibold text-xs transition-colors">Select</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-4 font-mono font-bold text-[#05162A]">SMG-IPDU-32A-1PH-024-A12-B12-M1-N1-H</td>
+                <td class="px-5 py-4">1-Phase 200–260V · 32A (7.68 kVA)</td>
+                <td class="px-5 py-4">(12) C13 + (12) C19 (24 Total)</td>
+                <td class="px-5 py-4">±3% ISO/IEC 62052-21 · Sequencing</td>
+                <td class="px-5 py-4">2× GbE · 4 Env Sensors · 42-unit</td>
+                <td class="px-5 py-4"><button type="button" onclick="openDemoWithSku('SMG-IPDU-32A-1PH-024-A12-B12-M1-N1-H')" class="px-3 py-1.5 rounded-md bg-[#05162A] text-white hover:bg-[#0B2340] font-semibold text-xs transition-colors">Select</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-4 font-mono font-bold text-[#9A5618]">SMG-PDU-32A-1PH-O30-A24-B06-M0-N0-O</td>
+                <td class="px-5 py-4">230V · 32A (3×6 mm² Copper)</td>
+                <td class="px-5 py-4">(24) C13 + (6) C19 (30 Total)</td>
+                <td class="px-5 py-4 text-slate-500">Basic Analogue (No Metering)</td>
+                <td class="px-5 py-4 text-slate-600">2-Pole 16A MCB · 0U Vertical</td>
+                <td class="px-5 py-4"><button type="button" onclick="openDemoWithSku('SMG-PDU-32A-1PH-O30-A24-B06-M0-N0-O')" class="px-3 py-1.5 rounded-md bg-[#C27024] text-white hover:bg-[#D97706] font-semibold text-xs transition-colors">Select</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-in-1 Universal Outlet Innovation -->
+  <section id="outlet-flex" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#047857]">Standardized Rack Flexibility</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">One 4-in-1 Outlet. Four IEC Standards.</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Mixed GPU servers, high-wattage switches, and cleanroom instrumentation rarely share the same power cord. SmagRack's 4-in-1 combo receptacle accepts <strong class="text-slate-900">C13, C15, C19, and C21</strong> plugs directly—eliminating loose adaptors and last-minute PDU swaps.
+          </p>
+
+          <!-- Interactive Plug Selector -->
+          <div class="grid grid-cols-4 gap-2.5 pt-2">
+            <button type="button" onclick="selectPlug('C13')" id="plug-C13" class="plug-btn py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white font-mono font-bold text-sm transition-all">C13</button>
+            <button type="button" onclick="selectPlug('C15')" id="plug-C15" class="plug-btn py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-slate-400 font-mono font-bold text-sm transition-all">C15</button>
+            <button type="button" onclick="selectPlug('C19')" id="plug-C19" class="plug-btn py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-slate-400 font-mono font-bold text-sm transition-all">C19</button>
+            <button type="button" onclick="selectPlug('C21')" id="plug-C21" class="plug-btn py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-slate-400 font-mono font-bold text-sm transition-all">C21</button>
+          </div>
+
+          <div id="plugInfoBox" class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[#05162A] font-mono" id="plugTitle">IEC 60320 C13 / C14</span>
+              <span class="text-xs px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-semibold" id="plugRating">10A Rated · Standard IT</span>
+            </div>
+            <p class="text-slate-600 mt-1.5" id="plugDesc">Ideal for 1U/2U compute servers, top-of-rack switches, storage arrays, and rackmount instrumentation.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="rounded-xl overflow-hidden border border-slate-200 bg-white p-2 corp-shadow">
+            <img src="assets/1000397973.jpg" alt="Close-up of SmagRack 4-in-1 combo outlet block with LED indicators" class="w-full h-56 sm:h-64 object-contain" />
+          </div>
+          <div class="rounded-xl overflow-hidden border border-slate-200 bg-white p-2 corp-shadow">
+            <img src="assets/1000397964.jpg" alt="4-in-1 outlet compatibility diagram for C13 C15 C19 and C21" class="w-full h-56 sm:h-64 object-contain" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Variant Selector & Rack Power Configurator -->
+  <section id="selector" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#C27024]">Specification Configurator</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A] mt-2">SmagRack Variant Selector</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">Select your rack power parameters to generate a matched SmagRack part number and request a technical datasheet or evaluation unit.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Controls -->
+        <div class="lg:col-span-7 rounded-xl bg-white border border-slate-200 p-6 space-y-6 corp-shadow">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-2">1. Target Environment</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="updateConfig('env', 'Data Center')" data-group="env" data-val="Data Center" class="cfg-btn px-3 py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white text-xs sm:text-sm font-semibold">Data Center</button>
+              <button type="button" onclick="updateConfig('env', 'Semiconductor Fab')" data-group="env" data-val="Semiconductor Fab" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold">Semiconductor Fab</button>
+              <button type="button" onclick="updateConfig('env', 'Telecom / Edge')" data-group="env" data-val="Telecom / Edge" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold">Telecom / Edge</button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-2">2. Product Series</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="updateConfig('series', 'Enterprise')" data-group="series" data-val="Enterprise" class="cfg-btn px-3 py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white text-sm font-semibold">Enterprise</button>
+                <button type="button" onclick="updateConfig('series', 'Lite')" data-group="series" data-val="Lite" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold">Lite</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-2">3. Input Phase</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="updateConfig('phase', '3P')" data-group="phase" data-val="3P" class="cfg-btn px-3 py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white text-sm font-semibold">Three-Phase</button>
+                <button type="button" onclick="updateConfig('phase', '1P')" data-group="phase" data-val="1P" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold">Single-Phase</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-2">4. Current Rating</label>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="updateConfig('amps', '16A')" data-group="amps" data-val="16A" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-mono font-semibold">16A</button>
+                <button type="button" onclick="updateConfig('amps', '32A')" data-group="amps" data-val="32A" class="cfg-btn px-3 py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white text-sm font-mono font-semibold">32A</button>
+                <button type="button" onclick="updateConfig('amps', '63A')" data-group="amps" data-val="63A" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-mono font-semibold">63A</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-2">5. Mounting Form Factor</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="updateConfig('mount', '0U')" data-group="mount" data-val="0U" class="cfg-btn px-3 py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white text-sm font-semibold">Vertical (0U)</button>
+                <button type="button" onclick="updateConfig('mount', '1U')" data-group="mount" data-val="1U" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold">Horizontal (1U)</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-2">6. Outlet Architecture</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="updateConfig('outlets', '4IN1')" data-group="outlets" data-val="4IN1" class="cfg-btn px-3 py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white text-xs sm:text-sm font-semibold">4-in-1 Universal</button>
+              <button type="button" onclick="updateConfig('outlets', 'IEC')" data-group="outlets" data-val="IEC" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold">IEC C13 / C19</button>
+              <button type="button" onclick="updateConfig('outlets', 'IND')" data-group="outlets" data-val="IND" class="cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold">Universal 6/16A</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Summary Card -->
+        <div class="lg:col-span-5 rounded-xl bg-[#05162A] text-white p-6 flex flex-col justify-between shadow-lg">
+          <div class="space-y-5">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-700 pb-4">
+              <div>
+                <div class="text-xs font-mono uppercase text-amber-400">Recommended Part Number</div>
+                <div id="cfgSku" class="text-lg sm:text-xl font-bold font-mono text-white mt-1 break-all">SMG-IPDU-32A-3PH-024-A12-B12-MY-NY-OV</div>
+              </div>
+              <span id="cfgPowerBadge" class="px-3 py-1 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-sm font-bold shrink-0">25.0 kVA</span>
+            </div>
+
+            <div id="cfgNote" class="hidden rounded-lg bg-amber-500/15 border border-amber-400/40 px-3.5 py-2.5 text-xs text-amber-200"></div>
+
+            <dl class="space-y-3 text-sm">
+              <div class="flex justify-between py-1.5 border-b border-slate-800">
+                <dt class="text-slate-400">Target Environment</dt>
+                <dd id="cfgEnv" class="font-semibold text-white">Data Center</dd>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-800">
+                <dt class="text-slate-400">Metering &amp; Accuracy</dt>
+                <dd id="cfgMetering" class="font-semibold text-amber-300">±1% ISO/IEC 62052-21 · Per-Outlet</dd>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-800">
+                <dt class="text-slate-400">Switching &amp; Sequencing</dt>
+                <dd id="cfgSwitching" class="font-semibold text-emerald-300">Per-Outlet + Boot Sequencing</dd>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-800">
+                <dt class="text-slate-400">Network &amp; Protocols</dt>
+                <dd id="cfgNetwork" class="font-semibold text-white text-right">Dual GbE · Redfish, SNMPv3, Modbus</dd>
+              </div>
+              <div class="flex justify-between py-1.5">
+                <dt class="text-slate-400">Outlet Type</dt>
+                <dd id="cfgOutlets" class="font-semibold text-white">4-in-1 (C13/C15/C19/C21)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="pt-6 space-y-2.5">
+            <button type="button" onclick="openDemoWithConfig()" class="w-full py-3.5 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-sm transition-colors">
+              Request Eval Unit / Datasheet for This Spec
+            </button>
+            <p class="text-[11px] text-center text-slate-400">Supplied with ISO/IEC 62052-21 test report &amp; 2-year warranty</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitive Benchmark Matrix: Smagtronics vs Competitor X & Competitor Y -->
+  <section id="benchmark" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#C27024] mb-2">Tender &amp; Spec Parity Proof</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">Smagtronics vs. Global Tier-1 Benchmarks (Competitor X &amp; Competitor Y)</h2>
+          <p class="mt-2 text-slate-600 text-sm max-w-2xl">Direct feature-by-feature comparison against leading global Tier-1 intelligent PDU benchmarks so System Integrators and MEP consultants can approve SmagRack with zero technical compromise.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterBenchmark('all')" data-bm="all" class="bm-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white">All Criteria</button>
+          <button type="button" onclick="filterBenchmark('advantage')" data-bm="advantage" class="bm-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200">Smagtronics Advantages</button>
+          <button type="button" onclick="downloadDoc('matrix')" class="px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#C27024] hover:bg-[#D97706] text-white">Download Matrix PDF</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200 corp-shadow">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#05162A] text-white">
+              <th class="py-3.5 px-4 font-semibold">Technical / Commercial Criterion</th>
+              <th class="py-3.5 px-4 font-semibold bg-[#0B2340] text-amber-300">SmagRack Enterprise iPDU</th>
+              <th class="py-3.5 px-4 font-semibold">Competitor X (Global Tier-1)</th>
+              <th class="py-3.5 px-4 font-semibold">Competitor Y (Global Tier-1)</th>
+            </tr>
+          </thead>
+          <tbody id="benchmarkTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications, Factory Test Proof & Download Center -->
+  <section id="downloads" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#C27024] mb-2">Verified Compliance &amp; Documentation</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">CE Certification, Factory Test Proof &amp; Download Center</h2>
+          <p class="mt-2 text-slate-600 text-sm max-w-2xl">Download tender-ready datasheets, customer manuals, CE LVD certification, batch factory test reports, and REST API documentation.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterDocs('all')" data-doccat="all" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white">All Docs (11)</button>
+          <button type="button" onclick="filterDocs('cert')" data-doccat="cert" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Certs &amp; Matrix</button>
+          <button type="button" onclick="filterDocs('datasheet')" data-doccat="datasheet" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Datasheets</button>
+          <button type="button" onclick="filterDocs('manual')" data-doccat="manual" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Manuals &amp; API</button>
+        </div>
+      </div>
+
+      <!-- Two Flagship Proof Cards -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="rounded-xl bg-white border-2 border-[#05162A] p-6 corp-shadow">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">CE LVD 2006/35/EC &middot; UKAC</span>
+              <h3 class="text-lg font-bold text-[#05162A] mt-2">CE Certificate No. 26ZEEA0125C</h3>
+              <p class="text-xs text-slate-600 mt-1">Issued 31/03/2026 (Valid to 30/03/2029) by International Quality Certification Services UK Ltd. Covers Intelligent PDUs, Floor-PDUs, Metered/Analogue PDUs, ATS, STS, Smart Terminal Blocks, and Rack Enclosures.</p>
+            </div>
+            <button type="button" onclick="downloadDoc('ce_cert')" class="px-3.5 py-2 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white text-xs font-semibold shrink-0">Download CE</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white border-2 border-[#C27024] p-6 corp-shadow">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">Factory Test Report &middot; PDU-TC-00002</span>
+              <h3 class="text-lg font-bold text-[#05162A] mt-2">100% Batch Burn-In &amp; Electrical Verification</h3>
+              <p class="text-xs text-slate-600 mt-1">Batch <span class="font-mono">SR-26/A9/B9/M1P3-001 to 010</span> (15-Jul-2026): Earth Continuity <strong class="text-emerald-700">0.05 &Omega; PASS</strong>, 3&times;32A Curve C 10kA MCB Trip <strong class="text-emerald-700">PASS</strong>, Accuracy <strong class="text-emerald-700">&plusmn;1% PASS</strong>, 413V L-L / 50.0 Hz load balanced.</p>
+            </div>
+            <button type="button" onclick="downloadDoc('test_cert')" class="px-3.5 py-2 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white text-xs font-semibold shrink-0">Download Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Downloadable Documents Grid -->
+      <div id="docsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Real-World Deployments & Manufacturing Proof Gallery -->
+  <section id="deployments" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#C27024]">Field &amp; Factory Proof</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A] mt-2">Real Installations &amp; Production Scale</h2>
+          <p class="text-sm text-slate-600 mt-1">Click any photo to inspect hardware details, cleanroom deployments, and batch QC testing.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterGallery('all')" class="gal-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white" data-filter="all">All (8)</button>
+          <button type="button" onclick="filterGallery('deployment')" class="gal-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200" data-filter="deployment">Data Center &amp; Fab</button>
+          <button type="button" onclick="filterGallery('factory')" class="gal-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200" data-filter="factory">Manufacturing &amp; QC</button>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Software, REST API & Log Recorder Ecosystem -->
+  <!-- Leadership & Key Engineering Credentials -->
+  <section id="leadership" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#C27024] mb-2">Executive &amp; Engineering Accountability</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">Leadership &amp; Key Team Credentials</h2>
+          <p class="mt-2 text-slate-600 text-sm max-w-2xl">Meet the leadership, R&amp;D, design, and quality assurance heads behind Smagtronics. Click any card to upload portrait photographs and populate verified executive credentials.</p>
+        </div>
+        <span class="px-3.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-[#05162A] shrink-0">7 Core Leadership &amp; Engineering Roles</span>
+      </div>
+
+      <div id="leadershipGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <section id="telemetry" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700">DCIM, API &amp; Audit-Grade Observability</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A] mt-2">SmagRack Software &amp; Telemetry Ecosystem</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Explore the live REACT-based outlet controller, the HTTPS <code class="text-slate-900 bg-slate-200 px-1.5 py-0.5 rounded font-mono text-xs">:8443/api/v1</code> REST reference, and the SmagRacks Log Recorder with <code class="text-slate-900 bg-slate-200 px-1.5 py-0.5 rounded font-mono text-xs">.jsonl</code> session replay.
+          </p>
+        </div>
+
+        <div class="inline-flex flex-wrap rounded-lg bg-white p-1 border border-slate-200 self-start shadow-sm">
+          <button type="button" onclick="setSoftwareTab('console')" id="swTab-console" class="sw-tab px-3.5 py-2 rounded-md text-xs font-semibold bg-[#05162A] text-white transition-all">Live Outlet Console</button>
+          <button type="button" onclick="setSoftwareTab('api')" id="swTab-api" class="sw-tab px-3.5 py-2 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">REST API (:8443)</button>
+          <button type="button" onclick="setSoftwareTab('logs')" id="swTab-logs" class="sw-tab px-3.5 py-2 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Log Recorder</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Live Outlet Console -->
+      <div id="swPanel-console" class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-xl bg-white border border-slate-200 p-6 corp-shadow">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <div class="text-xs font-mono text-slate-500">NODE: <span class="text-[#05162A] font-semibold">https://192.168.1.6:8443/api/v1</span></div>
+              <div class="text-base font-bold text-[#05162A] mt-0.5">Per-Outlet Switching &amp; Metering</div>
+            </div>
+            <div class="flex items-center gap-4 font-mono text-sm">
+              <div><span class="text-slate-500">Total:</span> <strong id="simTotalKw" class="text-[#047857]">7.82 kW</strong></div>
+              <div><span class="text-slate-500">Current:</span> <strong id="simTotalAmps" class="text-[#05162A]">34.0 A</strong></div>
+            </div>
+          </div>
+
+          <div id="simOutletsGrid" class="grid sm:grid-cols-2 gap-3 mt-5"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-xl bg-white border border-slate-200 p-6 space-y-4 corp-shadow">
+            <h3 class="text-sm font-bold text-[#05162A] uppercase tracking-wider">3-Phase Load Distribution (415V)</h3>
+            <div class="space-y-3 text-xs font-mono">
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-700 font-semibold">Phase L1 (Blue Bank)</span><span id="phaseL1Text" class="text-slate-900 font-bold">12.4 A</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div id="phaseL1Bar" class="h-full bg-blue-600 transition-all" style="width: 38%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-700 font-semibold">Phase L2 (Amber Bank)</span><span id="phaseL2Text" class="text-slate-900 font-bold">10.8 A</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div id="phaseL2Bar" class="h-full bg-[#C27024] transition-all" style="width: 34%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-slate-700 font-semibold">Phase L3 (Red Bank)</span><span id="phaseL3Text" class="text-slate-900 font-bold">10.8 A</span></div>
+                <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div id="phaseL3Bar" class="h-full bg-rose-600 transition-all" style="width: 34%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-6 corp-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-[#05162A] uppercase tracking-wider">DCIM Protocol Output</h3>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setProto('REST')" id="proto-REST" class="proto-btn px-2.5 py-1 rounded text-[11px] font-mono bg-[#05162A] text-white font-bold">REST API</button>
+                <button type="button" onclick="setProto('SNMP')" id="proto-SNMP" class="proto-btn px-2.5 py-1 rounded text-[11px] font-mono bg-slate-100 text-slate-700">SNMPv3</button>
+                <button type="button" onclick="setProto('MODBUS')" id="proto-MODBUS" class="proto-btn px-2.5 py-1 rounded text-[11px] font-mono bg-slate-100 text-slate-700">Modbus TCP</button>
+              </div>
+            </div>
+            <pre id="protoCode" class="rounded-lg bg-[#05162A] p-3.5 text-[11px] font-mono text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Controller REST API Explorer -->
+      <div id="swPanel-api" class="hidden rounded-xl bg-white border border-slate-200 p-6 space-y-5 corp-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <h3 class="text-base font-bold text-[#05162A]">SmagRacks Controller REST API Reference</h3>
+            <p class="text-xs font-mono text-blue-700 mt-0.5">Base URL: https://(ip_address):8443/api/v1</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="filterApi('all')" class="api-cat px-3 py-1 rounded-md text-xs font-semibold bg-[#05162A] text-white" data-cat="all">All</button>
+            <button type="button" onclick="filterApi('power')" class="api-cat px-3 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700" data-cat="power">Power &amp; Metering</button>
+            <button type="button" onclick="filterApi('network')" class="api-cat px-3 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700" data-cat="network">Network &amp; Time</button>
+            <button type="button" onclick="filterApi('security')" class="api-cat px-3 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700" data-cat="security">Auth, SNMPv3 &amp; RADIUS</button>
+          </div>
+        </div>
+        <div id="apiList" class="grid md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Tab 3: SmagRacks Log Recorder -->
+      <div id="swPanel-logs" class="hidden rounded-xl bg-white border border-slate-200 p-6 space-y-5 corp-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <h3 class="text-base font-bold text-[#05162A]">SmagRacks Log Recorder &amp; Session Playback</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Auto-saves daily <code class="bg-slate-100 px-1 rounded font-mono">.jsonl</code> telemetry streams, supports 1x / 2x / 5x replay, and exports filtered CSV/JSONL.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterLogs('ALL')" class="log-sev px-3 py-1 rounded-md text-xs font-mono bg-[#05162A] text-white font-bold" data-sev="ALL">ALL</button>
+            <button type="button" onclick="filterLogs('INFO')" class="log-sev px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-emerald-800" data-sev="INFO">INFO</button>
+            <button type="button" onclick="filterLogs('WARN')" class="log-sev px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-amber-800" data-sev="WARN">WARN</button>
+            <button type="button" onclick="filterLogs('CRIT')" class="log-sev px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-rose-800" data-sev="CRIT">CRIT / ERR</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-slate-100 text-slate-600 uppercase">
+              <tr>
+                <th class="px-4 py-3">Timestamp</th>
+                <th class="px-4 py-3">iPDU IP / Label</th>
+                <th class="px-4 py-3">Tag</th>
+                <th class="px-4 py-3">Severity</th>
+                <th class="px-4 py-3">Structured Fields &amp; Message</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Exhibitions & Trade Shows Across India (2027) -->
+  <section id="expos" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#C27024] mb-2">Meet Smagtronics in Person &middot; India 2027</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">Exhibitions &amp; Live Product Demonstrations</h2>
+          <p class="mt-2 text-slate-600 text-sm max-w-2xl">Experience live SmagRack iPDUs, <strong>Smag_Aggregator</strong> IoT monitoring, ATS/STS transfer switches, and modular In-Row / Micro DC showcases at India's premier electrical and data centre expos.</p>
+        </div>
+        <button type="button" onclick="openDemoWithSku('Expo Booth Meeting — ELECRAMA / Data Centre Expo 2027')" class="px-4 py-2.5 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white text-xs font-semibold shrink-0 transition-colors">
+          Pre-Book a Booth Meeting &rarr;
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- ELECRAMA 2027 -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between corp-shadow">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold uppercase">17th Edition &middot; IEEMA</span>
+              <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 text-[11px] font-semibold">20–24 February 2027</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#05162A]">ELECRAMA 2027</h3>
+            <p class="text-xs font-semibold text-[#C27024] mt-1">India Expo Mart, Knowledge Park II, Greater Noida (Delhi NCR)</p>
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">IEEMA's flagship electrical and allied industries exhibition (Theme: <em>&ldquo;Harnessing the Power of I&rdquo;</em>, Partner Country: Germany). Open daily 10:00 AM – 6:00 PM covering power T&amp;D, smart grids, smart metering, energy storage, and automation.</p>
+            <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2 text-[11px] font-medium text-slate-700">
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">SmagRack iPDUs</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">FloorPDU up to 400A</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">ATS / STS Switches</span>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="openDemoWithSku('ELECRAMA 2027 (20-24 Feb, Greater Noida) — Booth Meeting')" class="px-4 py-2 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white text-xs font-semibold transition-colors">Schedule Meeting</button>
+            <span class="text-[11px] text-slate-500">Booth details updated closer to show</span>
+          </div>
+        </div>
+
+        <!-- Data Centre India Expo 2027 -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between corp-shadow">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold uppercase">Exhibitions India Group</span>
+              <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 text-[11px] font-semibold">23–25 March 2027</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#05162A]">Data Centre India Expo 2027</h3>
+            <p class="text-xs font-semibold text-[#C27024] mt-1">Bharat Mandapam, Pragati Maidan, Mathura Road, New Delhi</p>
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">Premier trade exhibition for India's data centre and digital infrastructure ecosystem (10:00 AM – 6:00 PM daily). Focused on AI-ready power systems, cooling &amp; thermal management, DCIM automation, cloud infrastructure, and enterprise reliability.</p>
+            <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2 text-[11px] font-medium text-slate-700">
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">In-Row &amp; Micro DC</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">H200 / B200 Smart Racks</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">Smag_Aggregator IoT</span>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="openDemoWithSku('Data Centre India Expo 2027 (23-25 Mar, New Delhi) — Booth Meeting')" class="px-4 py-2 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white text-xs font-semibold transition-colors">Schedule Meeting</button>
+            <span class="text-[11px] text-slate-500">Booth details updated closer to show</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Footer -->
+  <footer class="bg-[#05162A] text-slate-300 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-xl bg-[#0B2340] border border-slate-700 p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-12">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Ready to Benchmark SmagRack in Your Next Project?</h2>
+          <p class="text-sm sm:text-base text-slate-300">Schedule a technical walkthrough with our engineering team or request an evaluation unit with ISO/IEC 62052-21 test documentation.</p>
+        </div>
+        <button type="button" onclick="openDemoModal()" class="px-6 py-3.5 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-sm shadow-sm transition-colors shrink-0">
+          Request Evaluation / RFQ &rarr;
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-8 text-sm border-t border-slate-800 pt-8">
+        <div>
+          <img src="assets/Smagtronics Logo PNG_1.webp" alt="Smagtronics Smart Automation Group" class="h-14 w-auto rounded-md object-contain bg-[#05162A] border border-slate-700 px-2 py-1 mb-3" />
+          <div class="font-bold text-white text-sm">SMAGTRONICS PRIVATE LIMITED</div>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">20 Years Power Industry Heritage — SmagRack iPDUs, FloorPDUs, ATS/STS &amp; Racks. 99.999% Target Uptime SLA &middot; 2-Year Warranty + 3-Year AMC (5-Year Lifecycle Support).</p>
+        </div>
+        <div>
+          <div class="font-bold text-white text-xs uppercase tracking-wider mb-2">Headquarters &amp; Manufacturing</div>
+          <p class="text-xs text-slate-300 leading-relaxed">T-55, Sidco Phase 2, Thirumudivakkam,<br/>Chennai - 600132, Tamil Nadu, India</p>
+          <p class="text-xs mt-1.5 text-slate-400">www.smagtronics.com</p>
+        </div>
+        <div>
+          <div class="font-bold text-white text-xs uppercase tracking-wider mb-2">24/7 Engineering &amp; Partner Desk</div>
+          <p class="text-xs text-white font-mono">+91 98845 12493 / +91 90433 22950</p>
+          <p class="text-xs text-amber-300 font-mono mt-1.5">sales@smagtronics.com &middot; srinath.g@smagtronics.com</p>
+          <p class="text-xs text-slate-400 font-mono mt-1">support@smagtronics.com &middot; info@smagtronics.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="max-w-4xl w-full bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
+        <div>
+          <span id="lbTag" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300"></span>
+          <h3 id="lbTitle" class="text-base font-bold text-[#05162A] mt-1"></h3>
+        </div>
+        <button type="button" onclick="closeLightbox()" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-slate-900 flex items-center justify-center max-h-[70vh] overflow-hidden">
+        <img id="lbImg" src="" alt="" class="max-h-[70vh] w-auto object-contain" />
+      </div>
+      <div class="px-5 py-4 text-sm text-slate-700 border-t border-slate-200" id="lbDesc"></div>
+    </div>
   </div>
-</section>
 
-<section class="container">
-  <h2>Portfolio Overview</h2>
+  <!-- Book Demo / Eval Unit Modal -->
+  <div id="demoModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeDemoModal(event)">
+    <div class="max-w-lg w-full bg-white border border-slate-200 rounded-xl p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div>
+          <h3 class="text-lg font-bold text-[#05162A]">Request Technical Demo / Evaluation Unit</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Direct engineering consultation with Smagtronics (24/7 India Support)</p>
+        </div>
+        <button type="button" onclick="closeDemoModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
 
-  <table>
-    <tr>
-    <th>Series</th>
-    <th>Phase</th>
-    <th>Current</th>
-    <th>Mounting</th>
-    <th>Metering</th>
-    <th>Switching</th>
-    </tr>
-
-    <tr>
-    <td>Lite</td>
-    <td>Single / Three</td>
-    <td>16A / 32A</td>
-    <td>Vertical / Horizontal</td>
-    <td>Input</td>
-    <td>Master</td>
-  </tr>
-
-  <tr>
-    <td>Enterprise</td>
-    <td>Single / Three</td>
-    <td>32A / 63A</td>
-    <td>Vertical / Horizontal</td>
-    <td>Outlet</td>
-    <td>Per Outlet</td>
-  </tr>
-
-  </table>
-</section>
-
-<footer>
-  <div class="container">
-    © 2025 Smagtronics — Intelligent Rack Infrastructure
+      <form id="demoForm" onsubmit="submitDemoForm(event)" class="space-y-4 mt-5">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input type="text" id="demoName" required placeholder="e.g. Karthik Raman" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#05162A]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Company / SI Partner *</label>
+            <input type="text" id="demoCompany" required placeholder="e.g. Apex Data Centers" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#05162A]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
+          <input type="email" id="demoEmail" required placeholder="engineer@company.com" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#05162A]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Selected / Target Part Number</label>
+          <input type="text" id="demoConfig" value="SMG-IPDU-32A-3PH-024-A12-B12-MY-NY-OV" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm font-mono text-[#05162A] focus:outline-none focus:border-[#05162A]" />
+        </div>
+        <div id="demoSuccess" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900"></div>
+        <button type="submit" class="w-full py-3 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white font-semibold text-sm transition-colors">
+          Submit Engineering Request
+        </button>
+      </form>
+    </div>
   </div>
-</footer>
 
- 
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function setFamilyView(view) {
+      const ent = document.getElementById('cardEnterprise');
+      const lite = document.getElementById('cardLite');
+      const tabs = { all: 'tabAll', enterprise: 'tabEnterprise', lite: 'tabLite' };
+      Object.entries(tabs).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        el.className = k === view
+          ? 'px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white transition-all'
+          : 'px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      });
+      if (view === 'all') { ent.classList.remove('hidden'); lite.classList.remove('hidden'); }
+      else if (view === 'enterprise') { ent.classList.remove('hidden'); lite.classList.add('hidden'); }
+      else { ent.classList.add('hidden'); lite.classList.remove('hidden'); }
+    }
+
+    const plugData = {
+      C13: { title: 'IEC 60320 C13 / C14', rating: '10A Rated · Standard IT', desc: 'Ideal for 1U/2U compute servers, top-of-rack switches, storage arrays, and rackmount instrumentation.' },
+      C15: { title: 'IEC 60320 C15 / C16', rating: '10A · High-Temp (120°C)', desc: 'Engineered for high-ambient PoE switches, core routers, and elevated-temperature rack zones.' },
+      C19: { title: 'IEC 60320 C19 / C20', rating: '16A Rated · High-Draw', desc: 'Built for AI/GPU chassis, blade enclosures, high-wattage PSUs, and semiconductor test equipment.' },
+      C21: { title: 'IEC 60320 C21 / C22', rating: '16A · High-Temp (155°C)', desc: 'Supports extreme-density power supplies and continuous high-load industrial/fab equipment.' }
+    };
+    function selectPlug(code) {
+      document.querySelectorAll('.plug-btn').forEach(btn => {
+        btn.className = 'plug-btn py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-slate-400 font-mono font-bold text-sm transition-all';
+      });
+      document.getElementById('plug-' + code).className = 'plug-btn py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white font-mono font-bold text-sm transition-all';
+      document.getElementById('plugTitle').textContent = plugData[code].title;
+      document.getElementById('plugRating').textContent = plugData[code].rating;
+      document.getElementById('plugDesc').textContent = plugData[code].desc;
+    }
+
+    const cfg = { env: 'Data Center', series: 'Enterprise', phase: '3P', amps: '32A', mount: '0U', outlets: '4IN1' };
+    function updateConfig(key, val) { cfg[key] = val; renderConfig(); }
+    function presetSelector(seriesType) {
+      if (seriesType === 'enterprise') {
+        Object.assign(cfg, { env: 'Data Center', series: 'Enterprise', phase: '3P', amps: '32A', mount: '0U', outlets: '4IN1' });
+      } else {
+        Object.assign(cfg, { env: 'Telecom / Edge', series: 'Lite', phase: '1P', amps: '16A', mount: '1U', outlets: 'IND' });
+      }
+      renderConfig();
+      document.getElementById('selector').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderConfig() {
+      const noteEl = document.getElementById('cfgNote');
+      let note = '';
+      if (cfg.series === 'Lite' && cfg.amps === '63A') {
+        cfg.amps = '32A';
+        note = 'Lite Series supports 16A / 32A. Adjusted current to 32A (select Enterprise Series for 63A).';
+      } else if (cfg.series === 'Enterprise' && cfg.amps === '16A') {
+        cfg.amps = '32A';
+        note = 'Enterprise Series is engineered for 32A / 63A high-density loads. Adjusted current to 32A.';
+      }
+      if (note) { noteEl.textContent = note; noteEl.classList.remove('hidden'); }
+      else { noteEl.classList.add('hidden'); }
+
+      document.querySelectorAll('.cfg-btn').forEach(btn => {
+        const active = cfg[btn.getAttribute('data-group')] === btn.getAttribute('data-val');
+        btn.className = active
+          ? 'cfg-btn px-3 py-2.5 rounded-lg border-2 border-[#05162A] bg-[#05162A] text-white text-xs sm:text-sm font-semibold transition-all'
+          : 'cfg-btn px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-slate-400 text-xs sm:text-sm font-semibold transition-all';
+      });
+
+      let sku = '';
+      if (cfg.series === 'Enterprise' && cfg.phase === '3P' && cfg.amps === '32A') {
+        sku = 'SMG-IPDU-32A-3PH-024-A12-B12-MY-NY-OV';
+      } else if (cfg.series === 'Enterprise' && cfg.phase === '1P' && cfg.amps === '32A') {
+        sku = 'SMG-IPDU-32A-1PH-044-A38-B6-MY-NY-OV';
+      } else {
+        const sCode = cfg.series === 'Enterprise' ? 'IPDU' : 'PDU';
+        const ph = cfg.phase === '3P' ? '3PH' : '1PH';
+        sku = `SMG-${sCode}-${cfg.amps}-${ph}-${cfg.mount}-${cfg.outlets}`;
+      }
+
+      const ampsNum = parseInt(cfg.amps, 10);
+      const kva = cfg.phase === '3P' ? (ampsNum === 32 ? '25.0' : (1.732 * 415 * ampsNum / 1000).toFixed(1)) : (ampsNum === 32 ? '7.68' : (230 * ampsNum / 1000).toFixed(2));
+
+      document.getElementById('cfgSku').textContent = sku;
+      document.getElementById('cfgPowerBadge').textContent = `${kva} kVA`;
+      document.getElementById('cfgEnv').textContent = cfg.env;
+      document.getElementById('cfgMetering').textContent = cfg.series === 'Enterprise' ? '±1% ISO/IEC 62052-21 · Per-Outlet' : 'Input-Level Metering';
+      document.getElementById('cfgSwitching').textContent = cfg.series === 'Enterprise' ? 'Per-Outlet + Boot Sequencing' : 'Master ON/OFF (MCB)';
+      document.getElementById('cfgNetwork').textContent = cfg.series === 'Enterprise' ? 'Dual GbE · Redfish, SNMPv3, Modbus' : 'Single NIC';
+      const outletNames = { '4IN1': '4-in-1 Hybrid (C13/C15/C19/C21)', 'IEC': 'IEC C13 / C19', 'IND': 'Universal 6A / 16A' };
+      document.getElementById('cfgOutlets').textContent = outletNames[cfg.outlets];
+    }
+
+    const galleryItems = [
+      { cat: 'deployment', tag: 'Data Center Row', title: '42U Server Rack Row Deployment', img: 'assets/1000400587.jpg', desc: 'Vertical SmagRack Enterprise iPDUs installed across a full 42U data center row with phase-colored bank LEDs and local oLED/LCD telemetry.' },
+      { cat: 'deployment', tag: 'Semiconductor / Lab', title: 'Cleanroom ESD Lab Installation', img: 'assets/1000396387.jpg', desc: 'White-chassis vertical iPDU operating inside a raised-floor ESD-controlled cleanroom lab with Bank-1/2/3 breakers and Cortex A-5 controller.' },
+      { cat: 'deployment', tag: 'Multi-Rack Floor', title: 'Synchronized Cleanroom Rack Array', img: 'assets/1000400597.jpg', desc: 'Multi-rack raised-floor deployment featuring white vertical iPDUs with green per-outlet status indicators and dual hydraulic-magnetic breakers.' },
+      { cat: 'deployment', tag: 'Edge / Telecom', title: '1U Horizontal Intelligent PDU', img: 'assets/1000400602.jpg', desc: 'Compact network cabinet powered by a SmagRack 1U horizontal iPDU with front MCB breaker and managed switch integration.' },
+      { cat: 'factory', tag: 'Batch Production', title: '3-Phase iPDU Production Lot', img: 'assets/1000400582.jpg', desc: 'Large-scale batch of 3-phase vertical iPDUs with color-coded phase banks (Cyan/Yellow/Red), IEC outlets, and industrial red CEE plugs.' },
+      { cat: 'factory', tag: 'Burn-In & QC', title: 'Assembly & Electrical Test Bench', img: 'assets/1000395850.jpg', desc: 'Over 20 vertical PDUs lined up on our assembly bench for input cable termination, breaker verification, and load testing.' },
+      { cat: 'factory', tag: 'Supply Readiness', title: 'Precision Component Facility', img: 'assets/1000398832.jpg', desc: 'Organized industrial component inventory supporting rapid build-to-order lead times for enterprise and OEM deployments.' },
+      { cat: 'deployment', tag: 'High Density', title: '42U High-Density Cabling Profile', img: 'assets/1000397967.jpg', desc: 'Zero-U vertical mounting preserves full server depth and airflow clearance in dense 42U compute cabinets.' },
+      { cat: 'deployment', tag: 'Semiconductor Lab', title: 'Semiconductor Burn-In Rack Array', img: 'assets/MicronInstalled_Image1.webp', desc: 'Live vertical SmagRack iPDU installed on a high-density semiconductor burn-in test rack with dual-bank color-coded outlets and network telemetry.' },
+      { cat: 'deployment', tag: 'Semiconductor Lab', title: 'Full-Height Dual-Bank Test Rack iPDU', img: 'assets/MicronInstalled_Image2.webp', desc: '32-outlet vertical iPDU powering continuous thermal and memory validation rigs with Bank 1 (Blue) and Bank 2 (Red) circuit isolation.' },
+      { cat: 'deployment', tag: 'Semiconductor Lab', title: 'BANK-1 Per-Outlet Amperage LCD', img: 'assets/MicronInstalled_Image3.webp', desc: 'Local TFT/LCD telemetry panel displaying live per-outlet current draw (A1–A8) alongside dual Ethernet uplink.' },
+      { cat: 'deployment', tag: 'Semiconductor Lab', title: '230V / 2.004A / 369W / 0.80 PF Telemetry', img: 'assets/MicronInstalled_Image4.webp', desc: 'High-contrast OLED meter reading 230 V, 2.004 A, 369 W, 0.27 kWh, 50 Hz, and 0.80 PF in active cleanroom lab operation.' },
+      { cat: 'deployment', tag: 'Semiconductor Lab', title: 'Multi-Aisle Validation Floor Deployment', img: 'assets/MicronInstalled_Image5.webp', desc: 'Multi-aisle semiconductor engineering floor standardized on SmagRack vertical iPDUs for continuous equipment uptime.' }
+    ];
+
+    function filterGallery(cat) {
+      document.querySelectorAll('.gal-filter').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === cat;
+        btn.className = active
+          ? 'gal-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white'
+          : 'gal-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200';
+      });
+      const items = cat === 'all' ? galleryItems : galleryItems.filter(i => i.cat === cat);
+      document.getElementById('galleryGrid').innerHTML = items.map(item => `
+        <button type="button" onclick="openLightbox('${item.img}', '${item.tag}', '${item.title.replace(/'/g, "\\'")}', '${item.desc.replace(/'/g, "\\'")}')" class="group text-left rounded-xl bg-white border border-slate-200 hover:border-[#05162A] overflow-hidden transition-all flex flex-col corp-shadow">
+          <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#05162A]/90 text-[10px] font-mono text-amber-300">${item.tag}</span>
+          </div>
+          <div class="p-4 flex-1">
+            <h3 class="text-sm font-bold text-[#05162A] group-hover:text-[#C27024] transition-colors">${item.title}</h3>
+            <p class="text-xs text-slate-600 mt-1 line-clamp-2">${item.desc}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openLightbox(img, tag, title, desc) {
+      document.getElementById('lbImg').src = img;
+      document.getElementById('lbImg').alt = title;
+      document.getElementById('lbTag').textContent = tag;
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbDesc').textContent = desc;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+    function closeLightbox(e) {
+      if (!e || e.target === document.getElementById('lightboxModal')) document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function setSoftwareTab(tab) {
+      ['console', 'api', 'logs'].forEach(t => {
+        document.getElementById('swPanel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('swTab-' + t).className = t === tab
+          ? 'sw-tab px-3.5 py-2 rounded-md text-xs font-semibold bg-[#05162A] text-white transition-all'
+          : 'sw-tab px-3.5 py-2 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      });
+    }
+
+    const simOutlets = [
+      { id: 1, name: 'GPU-Node-01 PSU A', phase: 'L1', amps: 6.4, on: true },
+      { id: 2, name: 'GPU-Node-02 PSU A', phase: 'L1', amps: 6.0, on: true },
+      { id: 3, name: 'ToR Leaf Switch 01', phase: 'L2', amps: 4.8, on: true },
+      { id: 4, name: 'NVMe Storage Array', phase: 'L2', amps: 6.0, on: true },
+      { id: 5, name: 'Fab Metrology Controller', phase: 'L3', amps: 5.6, on: true },
+      { id: 6, name: 'Cleanroom Sensor Hub', phase: 'L3', amps: 5.2, on: true }
+    ];
+    let currentProto = 'REST';
+    let lastApiAction = 'GET /api/v1/metering';
+
+    function toggleSimOutlet(id) {
+      const target = simOutlets.find(o => o.id === id);
+      if (target) {
+        target.on = !target.on;
+        lastApiAction = `POST /api/v1/power/outlets {"outlet":${id},"state":"${target.on ? 'ON' : 'OFF'}"}`;
+      }
+      renderSimOutlets();
+    }
+    function setProto(p) {
+      currentProto = p;
+      document.querySelectorAll('.proto-btn').forEach(b => { b.className = 'proto-btn px-2.5 py-1 rounded text-[11px] font-mono bg-slate-100 text-slate-700'; });
+      document.getElementById('proto-' + p).className = 'proto-btn px-2.5 py-1 rounded text-[11px] font-mono bg-[#05162A] text-white font-bold';
+      renderProto();
+    }
+    function renderSimOutlets() {
+      document.getElementById('simOutletsGrid').innerHTML = simOutlets.map(o => `
+        <div class="flex items-center justify-between p-3.5 rounded-lg bg-slate-50 border ${o.on ? 'border-slate-200' : 'border-slate-200 opacity-65'}">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full ${o.on ? 'bg-emerald-600' : 'bg-slate-400'}"></span>
+              <span class="text-xs font-bold text-[#05162A]">${o.name}</span>
+            </div>
+            <div class="text-[11px] font-mono text-slate-500 mt-1">
+              Outlet #0${o.id} · ${o.phase} · <span class="${o.on ? 'text-slate-900 font-semibold' : 'text-slate-400'}">${o.on ? o.amps.toFixed(1) + ' A' : '0.0 A (OFF)'}</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSimOutlet(${o.id})" class="px-3 py-1.5 rounded-md text-xs font-mono font-bold transition-colors ${o.on ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-rose-100 hover:text-rose-800 hover:border-rose-300' : 'bg-slate-200 text-slate-700 border border-slate-300 hover:bg-emerald-100 hover:text-emerald-800'}">
+            ${o.on ? 'ON' : 'OFF'}
+          </button>
+        </div>
+      `).join('');
+
+      const p1 = simOutlets.filter(o => o.phase === 'L1' && o.on).reduce((s, o) => s + o.amps, 0);
+      const p2 = simOutlets.filter(o => o.phase === 'L2' && o.on).reduce((s, o) => s + o.amps, 0);
+      const p3 = simOutlets.filter(o => o.phase === 'L3' && o.on).reduce((s, o) => s + o.amps, 0);
+      const totA = p1 + p2 + p3;
+      const totKw = (totA * 0.23).toFixed(2);
+      document.getElementById('simTotalAmps').textContent = totA.toFixed(1) + ' A';
+      document.getElementById('simTotalKw').textContent = totKw + ' kW';
+      document.getElementById('phaseL1Text').textContent = p1.toFixed(1) + ' A';
+      document.getElementById('phaseL2Text').textContent = p2.toFixed(1) + ' A';
+      document.getElementById('phaseL3Text').textContent = p3.toFixed(1) + ' A';
+      document.getElementById('phaseL1Bar').style.width = Math.min(100, (p1 / 32) * 100) + '%';
+      document.getElementById('phaseL2Bar').style.width = Math.min(100, (p2 / 32) * 100) + '%';
+      document.getElementById('phaseL3Bar').style.width = Math.min(100, (p3 / 32) * 100) + '%';
+      renderProto();
+    }
+    function renderProto() {
+      const totA = simOutlets.filter(o => o.on).reduce((s, o) => s + o.amps, 0).toFixed(1);
+      const totKw = (parseFloat(totA) * 0.23).toFixed(2);
+      const activeCount = simOutlets.filter(o => o.on).length;
+      const el = document.getElementById('protoCode');
+      if (currentProto === 'REST') {
+        el.textContent = `${lastApiAction}\n{\n  "controller": "Cortex-A5",\n  "accuracy_std": "ISO/IEC 62052-21 (±1%)",\n  "total_amps": ${totA},\n  "active_kw": ${totKw},\n  "outlets_energized": ${activeCount}\n}`;
+      } else if (currentProto === 'SNMP') {
+        el.textContent = `snmpget -v3 -l authPriv -u smag_dcim \\\n  192.168.1.6 .1.3.6.1.4.1.58921.1.2\n> pduTotalCurrent.0 = Gauge32: ${(parseFloat(totA)*10).toFixed(0)} dA\n> pduTotalPower.0   = Gauge32: ${(parseFloat(totKw)*1000).toFixed(0)} W\n> pduActiveOutlets  = INTEGER: ${activeCount}`;
+      } else {
+        el.textContent = `MODBUS TCP [Unit 1 · Port 502]\nReg 40001 (Total Current): ${totA} A\nReg 40003 (Active Power):  ${totKw} kW\nReg 40010 (Outlet Mask):   0b${simOutlets.map(o => o.on ? '1' : '0').join('')}`;
+      }
+    }
+
+    const apiEndpoints = [
+      { cat: 'power', method: 'GET', path: '/api/v1/inlet', desc: 'Read power inlet telemetry and status' },
+      { cat: 'power', method: 'GET', path: '/api/v1/metering', desc: 'Read ISO/IEC 62052-21 power metering measurements' },
+      { cat: 'power', method: 'GET / POST / PUT', path: '/api/v1/power/outlets', desc: 'Read outlet mapping or switch/update outlet state' },
+      { cat: 'power', method: 'GET / POST / PUT', path: '/api/v1/power/groups', desc: 'List or update configured power groups' },
+      { cat: 'power', method: 'GET / PUT / DEL', path: '/api/v1/power/rules/${id}', desc: 'Manage automated power rules & boot sequencing' },
+      { cat: 'network', method: 'GET / POST / PUT', path: '/api/v1/network', desc: 'Read or update Dual-NIC network parameters' },
+      { cat: 'network', method: 'GET', path: '/api/v1/network/status', desc: 'Read live dual-Ethernet link & cascade status' },
+      { cat: 'network', method: 'GET / POST', path: '/api/v1/time/sync', desc: 'Read NTP status or trigger immediate time sync' },
+      { cat: 'security', method: 'POST', path: '/api/v1/login', desc: 'Authenticate HTTPS :8443 session' },
+      { cat: 'security', method: 'GET / POST / DEL', path: '/api/v1/snmp/v3/users/${id}', desc: 'Manage SNMPv3 authPriv users & traps' },
+      { cat: 'security', method: 'GET / POST / PUT', path: '/api/v1/syslog', desc: 'Configure Syslog target forwarding & enable/disable' },
+      { cat: 'security', method: 'GET / POST', path: '/api/v1/radius/test', desc: 'Configure RADIUS directory auth & run live auth test' }
+    ];
+    function filterApi(cat) {
+      document.querySelectorAll('.api-cat').forEach(b => {
+        b.className = b.getAttribute('data-cat') === cat
+          ? 'api-cat px-3 py-1 rounded-md text-xs font-semibold bg-[#05162A] text-white'
+          : 'api-cat px-3 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700';
+      });
+      const list = cat === 'all' ? apiEndpoints : apiEndpoints.filter(e => e.cat === cat);
+      document.getElementById('apiList').innerHTML = list.map(e => `
+        <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5 flex items-start justify-between gap-3">
+          <div>
+            <div class="font-mono text-xs text-[#05162A] font-bold">${e.path}</div>
+            <div class="text-xs text-slate-600 mt-1">${e.desc}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-amber-100 border border-amber-300 text-[10px] font-mono text-amber-900 font-semibold shrink-0">${e.method}</span>
+        </div>
+      `).join('');
+    }
+
+    const logRows = [
+      { time: '2026-12-12T14:53:02.881+05:30', ip: '192.168.1.6', label: 'Primary Lab iPDU', tag: 'smagrack-health', sev: 'INFO', fields: ['services=running'], msg: 'INFO: HEALTH_OK services=running' },
+      { time: '2026-12-12T14:52:49.672+05:30', ip: '192.168.1.6', label: 'Primary Lab iPDU', tag: 'smagrack-relay', sev: 'INFO', fields: ['outlet=7', 'state=ON'], msg: 'INFO: RELAY_TOGGLE outlet=7 outlet_name=Outlet 7 state=ON' },
+      { time: '2026-12-12T14:49:15.104+05:30', ip: '192.168.1.7', label: 'Cleanroom Rack B', tag: 'smagrack-env', sev: 'WARN', fields: ['sensor=temp1', 'val=38.4C'], msg: 'WARN: THRESHOLD_APPROACH sensor=temp1 val=38.4C' },
+      { time: '2026-12-12T14:41:08.019+05:30', ip: '192.168.1.7', label: 'Cleanroom Rack B', tag: 'smagrack-breaker', sev: 'CRIT', fields: ['bank=2', 'trip=RCCB'], msg: 'CRIT: BREAKER_TRIP_DETECTED bank=2 trip=RCCB' }
+    ];
+    function filterLogs(sev) {
+      document.querySelectorAll('.log-sev').forEach(b => {
+        b.className = b.getAttribute('data-sev') === sev
+          ? 'log-sev px-3 py-1 rounded-md text-xs font-mono bg-[#05162A] text-white font-bold'
+          : 'log-sev px-3 py-1 rounded-md text-xs font-mono bg-slate-100 text-slate-700';
+      });
+      const rows = sev === 'ALL' ? logRows : logRows.filter(r => r.sev === sev);
+      document.getElementById('logTableBody').innerHTML = rows.map(r => {
+        const badge = r.sev === 'CRIT' ? 'bg-rose-100 text-rose-800 border-rose-300' : r.sev === 'WARN' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-emerald-100 text-emerald-800 border-emerald-300';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${r.time}</td>
+            <td class="px-4 py-3"><div class="text-[#05162A] font-bold">${r.ip}</div><div class="text-[10px] text-slate-500">${r.label}</div></td>
+            <td class="px-4 py-3 text-[#9A5618] font-semibold">${r.tag}</td>
+            <td class="px-4 py-3"><span class="px-2 py-0.5 rounded border text-[10px] font-bold ${badge}">${r.sev}</span></td>
+            <td class="px-4 py-3">
+              <div class="flex flex-wrap gap-1 mb-1">${r.fields.map(f => `<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 text-[10px]">${f}</span>`).join('')}</div>
+              <div class="text-slate-700">${r.msg}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDemoModal() {
+      document.getElementById('demoSuccess').classList.add('hidden');
+      document.getElementById('demoModal').classList.remove('hidden');
+    }
+    function openDemoWithConfig() {
+      document.getElementById('demoConfig').value = document.getElementById('cfgSku').textContent;
+      openDemoModal();
+    }
+    function openDemoWithSku(sku) {
+      document.getElementById('demoConfig').value = sku;
+      openDemoModal();
+    }
+    function closeDemoModal(e) {
+      if (!e || e.target === document.getElementById('demoModal')) document.getElementById('demoModal').classList.add('hidden');
+    }
+    function submitDemoForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('demoName').value.trim();
+      const company = document.getElementById('demoCompany').value.trim();
+      const spec = document.getElementById('demoConfig').value.trim();
+      const email = document.getElementById('demoEmail').value.trim();
+      const subject = encodeURIComponent(`SmagRack Demo/RFQ: ${spec} — ${name} (${company})`);
+      const body = encodeURIComponent(`Lead Type: Technical Demo / RFQ\nName: ${name}\nCompany: ${company}\nEmail: ${email}\nPart Number / Inquiry: ${spec}`);
+      const mailtoUrl = `mailto:sales@smagtronics.com?subject=${subject}&body=${body}`;
+      const box = document.getElementById('demoSuccess');
+
+      sendLeadToSheet({
+        type: 'Demo / RFQ',
+        name, company, email,
+        item: spec,
+        message: 'Requested via Technical Demo / Evaluation Unit modal',
+        page: window.location.href
+      }).then(sent => {
+        if (sent) {
+          box.innerHTML = `<strong>Request Saved for ${name} (${company})</strong><br/>Logged to Smagtronics Google Sheet for <span class="font-mono font-bold">${spec}</span>. Our team will follow up at ${email}.`;
+        } else {
+          box.innerHTML = `<strong>Request Prepared for ${name} (${company})</strong><br/>Part Number / Inquiry: <span class="font-mono font-bold">${spec}</span><br/><a href="${mailtoUrl}" class="underline font-semibold text-[#05162A]">Click here to email sales@smagtronics.com</a> (or add your Google Sheet Web App URL in <span class="font-mono">GOOGLE_SHEET_WEBHOOK_URL</span> for automatic logging).`;
+        }
+        box.classList.remove('hidden');
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeLightbox(); closeDemoModal(); }
+    });
+
+    const IS_GITHUB_BUILD = true;
+    // Paste your deployed Google Apps Script Web App URL below to log all Demo/RFQ & Download leads into Google Sheets:
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHsN8n5eH3uW0g1lxLQakiwJGVYBjQUnASsML6XAwT92Irt8CKZrOEK1KAH5CbkR_4/exec';
+
+    function sendLeadToSheet(payload) {
+      if (!GOOGLE_SHEET_WEBHOOK_URL) return Promise.resolve(false);
+      return fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(() => true).catch(() => false);
+    }
+
+    const benchmarkRows = [
+      { adv: false, metric: 'Metering Accuracy & Standard', smg: '±1% Billing Grade (ISO/IEC 62052-21)', compX: '±1% Billing Grade', compY: '±1% Metering' },
+      { adv: false, metric: 'Remote Outlet Switching & Sequencing', smg: 'Per-Outlet ON/OFF + Boot Sequencing & Groups', compX: 'Per-Outlet + Sequencing', compY: 'Per-Outlet + Sequencing' },
+      { adv: false, metric: 'Enterprise Protocols & Security', smg: 'SNMP v1/v2c/v3, HTTPS, SSH, IPv4/IPv6, REST, Redfish', compX: 'SNMPv3, HTTPS, SSH, REST', compY: 'SNMPv3, HTTPS, SSH, DCIM Suite' },
+      { adv: false, metric: 'Environmental Monitoring', smg: 'Temp, Humidity, Door, Leak, Smoke (up to 4 sensors)', compX: 'Up to 4 sensors', compY: 'Temp/Humidity sensors' },
+      { adv: false, metric: 'Dual Ethernet & PDU Cascading', smg: 'Dual 10/100/1000 GbE · Cascade up to 42 PDUs', compX: 'Dual GbE · Cascading', compY: 'Dual GbE · Network Port Sharing' },
+      { adv: false, metric: 'Breaker & Trip Protection', smg: '7500A / UL489 (10 kAIC opt), Sensata TC-62 / Carling TC-24', compX: 'UL489 Circuit Breakers', compY: 'UL489 Hydraulic-Magnetic' },
+      { adv: true,  metric: 'Engineering & Outlet Customization', smg: 'High — Custom 4-in-1 Hybrid, Cord Lengths, Paint & OEM', compX: 'Moderate / Standard Catalog', compY: 'Limited (Standard SKUs Only)' },
+      { adv: true,  metric: 'Local Engineering & Lead Time', smg: 'Direct Chennai Engineering Desk · Rapid Make-in-India', compX: 'Distributor / Regional Support', compY: 'Regional Support · Import Lead Times' }
+    ];
+
+    function filterBenchmark(mode) {
+      document.querySelectorAll('.bm-filter').forEach(btn => {
+        const active = btn.getAttribute('data-bm') === mode;
+        btn.className = active
+          ? 'bm-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white'
+          : 'bm-filter px-3.5 py-1.5 rounded-md text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700 hover:bg-slate-200';
+      });
+      const rows = mode === 'advantage' ? benchmarkRows.filter(r => r.adv) : benchmarkRows;
+      document.getElementById('benchmarkTableBody').innerHTML = rows.map(r => `
+        <tr class="${r.adv ? 'bg-amber-50/50' : ''}">
+          <td class="py-3 px-4 font-semibold text-[#05162A]">${r.metric} ${r.adv ? '<span class="ml-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">ADVANTAGE</span>' : ''}</td>
+          <td class="py-3 px-4 font-semibold text-[#05162A] bg-slate-50/70">${r.smg}</td>
+          <td class="py-3 px-4 text-slate-600">${r.compX}</td>
+          <td class="py-3 px-4 text-slate-600">${r.compY}</td>
+        </tr>
+      `).join('');
+    }
+
+    const docCatalog = [
+      { id: 'portfolio', cat: 'cert', tag: 'Portfolio Deck · 16 Pages', title: 'Data Centre Power Portfolio (Active & Passive)', file: 'Smagtronics_DataCentre_Power_Portfolio_Overall_Active_Passive_Both.pdf', desc: 'Complete overview of Smagtronics 20-year power heritage, iPDUs, FloorPDUs (400A), ATS (<10ms), STS (<4ms), and 6U–42U racks.', highlights: ['99.999% Target Uptime SLA & 2-Yr Warranty + 3-Yr AMC', 'Covers iPDU, FloorPDU, ATS, STS & Passive Enclosures', 'Includes 24/7 India support & free site assessment'] },
+      { id: 'matrix', cat: 'cert', tag: 'Competitive Matrix · 6 Pages', title: 'Comparison Matrix: SmagRack vs. Global Tier-1 Benchmarks', file: 'Comparison_Matrix_ENLogic_Smagtronics_APC.pdf', desc: 'Side-by-side tender compliance matrix comparing SmagRack Enterprise iPDU against Competitor X and Competitor Y global Tier-1 benchmarks.', highlights: ['Full parity on ±1% metering, SNMPv3, Redfish & 42-PDU cascade', 'Highlights Smagtronics High Customization & Direct Engineering'] },
+      { id: 'ce_cert', cat: 'cert', tag: 'Compliance · UKAC', title: 'CE LVD Certificate (No. 26ZEEA0125C)', file: 'SMAGTRONICS_CE_PDUs.pdf', desc: 'Official Low Voltage Directive 2006/35/EC certificate issued 31/03/2026 (valid through 30/03/2029) by IQCS UK Ltd.', highlights: ['Covers Intelligent, Metered, Analogue, Floor-PDU, ATS & STS', 'Also covers Smart Terminal Blocks & Rack Enclosures'] },
+      { id: 'test_cert', cat: 'cert', tag: 'Factory QC · PDU-TC-00002', title: 'PDU Factory Test Certificate (32A 3-Phase)', file: 'PDU_Test_Certificate_SMG-PDU-32A-3PH-O18-A9-B9-M1-N0-OV.pdf', desc: 'Batch test report (15-Jul-2026) for 10 units of SMG-PDU-32A-3PH-O18-A9-B9-M1-N0-OV approved by Technical Director Srinath Gopalan.', highlights: ['Earth Continuity: 0.05 Ω (≤0.1 Ω PASS)', '3×32A Curve C 10kA MCB Trip & ±1% Digital Accuracy: PASS'] },
+      { id: 'ds_3ph', cat: 'datasheet', tag: 'Datasheet · 3-Phase 415V', title: 'SmagRack iPDU 3-Phase 415V Datasheet', file: 'Smagtronics_iPDU_Datasheet_3Phase_415V.pdf', desc: 'Technical specifications for SMG-IPDU-32A-3PH-024-A12-B12-MY-NY-OV (25 kVA, 415V 3-Phase, 24 outlets).', highlights: ['±1% ISO/IEC 62052-21 metering', 'Dual GbE, Redfish, SNMPv3, Modbus TCP'] },
+      { id: 'ds_44', cat: 'datasheet', tag: 'Datasheet · 44-Outlet 1Ø', title: 'SmagRack iPDU C13(38) + C19(6) Datasheet', file: 'Smagtronics_iPDU_Datasheet_C13(38)_C19(6).pdf', desc: 'High-density 44-outlet 32A 1-Phase vertical iPDU (SMG-IPDU-32A-1PH-044-A38-B6-MY-NY-OV).', highlights: ['38 × C13 + 6 × C19 outlets', 'Per-outlet switching & boot sequencing'] },
+      { id: 'ds_smart', cat: 'datasheet', tag: 'Datasheet · Smart Series', title: 'SmagRack Smart PDU Datasheet', file: 'SmagRack_Smart_PDU_Datasheet.pdf', desc: 'Cost-optimized 24-outlet 32A 1-Phase smart PDU (SMG-IPDU-32A-1PH-024-A12-B12-M1-N1-H).', highlights: ['±3% metering accuracy', 'Bank-level monitoring & Ethernet telemetry'] },
+      { id: 'ds_basic', cat: 'datasheet', tag: 'Datasheet · Analogue/Basic', title: '32A 1-Phase Basic Rack PDU Datasheet', file: 'Smagtronics_32A_1Phase_Rack_PDU_NoMetering_NoLock_Datasheetss.pdf', desc: 'Reliable 30-outlet basic rack PDU (SMG-PDU-32A-1PH-O30-A24-B06-M0-N0-O) for standard power distribution.', highlights: ['24 × C13 + 6 × C19 outlets', 'Hydraulic-magnetic overload protection'] },
+      { id: 'manual_v1', cat: 'manual', tag: 'Customer Manual · 25 Pages', title: 'SmagRack iPDU Customer Manual V1.0', file: 'Smagrack I-Pdu Customer Manual V1.pdf', desc: 'Complete web UI & operational guide covering Power Rack View, Outlet Groups, Sequencing, SNMPv3, Traps, Syslog, NTP & RADIUS.', highlights: ['Covers SMG-iPDU-64A-1PH-O38-A32-B4-D2-MY-NY-OV', 'Default management HTTPS port :8443'] },
+      { id: 'api_docs', cat: 'manual', tag: 'REST API · 3 Pages', title: 'SmagRack Controller REST API Endpoints', file: 'SmagRacks_Controller_REST_API_Endpoints.pdf', desc: 'Developer reference for /api/v1 HTTPS endpoints covering outlet control, phase telemetry, sensors, and system diagnostics.', highlights: ['HTTPS :8443/api/v1 JSON endpoints', 'DCIM & automated provisioning ready'] },
+      { id: 'log_rec', cat: 'manual', tag: 'Software Guide · 12 Pages', title: 'SmagRack Log Recorder Utility Guide', file: 'SMAGRACK_LOG_RECORDER.pdf', desc: 'Documentation for automated .jsonl power telemetry recording, 1x/2x/5x playback, and CSV/JSONL export.', highlights: ['Continuous power & fault event capture', 'Audit-ready CSV & JSONL export'] }
+    ];
+
+    let activeDocForModal = null;
+
+    function filterDocs(cat) {
+      document.querySelectorAll('.doc-filter').forEach(btn => {
+        const active = btn.getAttribute('data-doccat') === cat;
+        btn.className = active
+          ? 'doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white'
+          : 'doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
+      });
+      const items = cat === 'all' ? docCatalog : docCatalog.filter(d => d.cat === cat);
+      document.getElementById('docsGrid').innerHTML = items.map(d => `
+        <div class="rounded-xl bg-white border border-slate-200 p-5 flex flex-col justify-between corp-shadow">
+          <div>
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-[#05162A]">${d.tag}</span>
+            <h3 class="text-sm font-bold text-[#05162A] mt-2">${d.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${d.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono text-slate-400 truncate">${d.file}</span>
+            <button type="button" onclick="downloadDoc('${d.id}')" class="px-3 py-1.5 rounded-md bg-[#05162A] hover:bg-[#0B2340] text-white text-xs font-semibold shrink-0 transition-colors">Download PDF</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function downloadDoc(docId) {
+      const doc = docCatalog.find(d => d.id === docId);
+      if (!doc) return;
+      activeDocForModal = doc;
+      document.getElementById('docModalTag').textContent = doc.tag;
+      document.getElementById('docModalTitle').textContent = doc.title;
+      document.getElementById('docModalDesc').textContent = doc.desc;
+      document.getElementById('docModalHighlights').innerHTML = doc.highlights.map(h => `<div>&bull; ${h}</div>`).join('');
+      document.getElementById('docLeadSuccess').classList.add('hidden');
+      document.getElementById('docLeadForm').classList.remove('opacity-70');
+      document.getElementById('docModal').classList.remove('hidden');
+    }
+
+    function submitDocLead(e) {
+      e.preventDefault();
+      if (!activeDocForModal) return;
+      const name = document.getElementById('leadName').value.trim();
+      const email = document.getElementById('leadEmail').value.trim();
+      const company = document.getElementById('leadCompany').value.trim();
+      const msg = document.getElementById('leadMsg').value.trim();
+      const subject = encodeURIComponent(`SmagRack Document Lead: ${activeDocForModal.title} — ${name} (${company})`);
+      const body = encodeURIComponent(
+        `New Document Download Lead from Smagtronics Website\n\n` +
+        `Name: ${name}\nEmail: ${email}\nCompany: ${company}\n` +
+        `Requested Document: ${activeDocForModal.title} (${activeDocForModal.file})\n` +
+        `Message: ${msg}`
+      );
+      const mailtoUrl = `mailto:sales@smagtronics.com?subject=${subject}&body=${body}`;
+
+      const box = document.getElementById('docLeadSuccess');
+      const docTitle = activeDocForModal.title;
+      const docFile = activeDocForModal.file;
+
+      sendLeadToSheet({
+        type: 'Document Download',
+        name, company, email,
+        item: `${docTitle} (${docFile})`,
+        message: msg,
+        page: window.location.href
+      }).then(sent => {
+        if (sent) {
+          box.innerHTML = `<strong>Thank you, ${name}!</strong> Your request has been logged to our system and your download has started.`;
+        } else {
+          box.innerHTML = `<strong>Thank you, ${name}!</strong> Your download has started. <a href="${mailtoUrl}" class="underline font-semibold text-[#05162A]">Click here to email sales@smagtronics.com</a> if your mail app did not open automatically.`;
+        }
+        box.classList.remove('hidden');
+      });
+
+      if (IS_GITHUB_BUILD) {
+        const a = document.createElement('a');
+        a.href = 'assets/docs/' + encodeURIComponent(docFile);
+        a.download = docFile;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (!GOOGLE_SHEET_WEBHOOK_URL) {
+          const m = document.createElement('a');
+          m.href = mailtoUrl;
+          m.style.display = 'none';
+          document.body.appendChild(m);
+          m.click();
+          m.remove();
+        }
+      } else {
+        triggerSpecDownload();
+      }
+    }
+
+    function closeDocModal(e) {
+      if (!e || e.target.id === 'docModal') {
+        document.getElementById('docModal').classList.add('hidden');
+      }
+    }
+
+    function triggerSpecDownload() {
+      if (!activeDocForModal) return;
+      const content = [
+        'SMAGTRONICS PRIVATE LIMITED — TECHNICAL DOCUMENT SUMMARY',
+        'Document: ' + activeDocForModal.title,
+        'Source PDF: ' + activeDocForModal.file,
+        'Category: ' + activeDocForModal.tag,
+        '',
+        activeDocForModal.desc,
+        '',
+        'Key Highlights:',
+        ...activeDocForModal.highlights.map(h => '- ' + h),
+        '',
+        'Contact: sales@smagtronics.com | +91 98845 12493 | www.smagtronics.com',
+        'HQ: T-55, Sidco Phase 2, Thirumudivakkam, Chennai - 600132, Tamil Nadu, India'
+      ].join('\n');
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = activeDocForModal.file.replace(/\.pdf$/i, '_Summary.txt');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+
+    const leadershipRoles = [
+      { id: 'founder', role: 'Founder', title: 'Founder & Managing Director', name: '', exp: '', cred: '', bio: 'Strategic vision, 20-year power automation heritage, and enterprise customer governance.', photo: '' },
+      { id: 'cofounder', role: 'Co-Founder', title: 'Co-Founder & Director', name: '', exp: '', cred: '', bio: 'Operations leadership, capital equipment scaling, and turnkey data center execution.', photo: '' },
+      { id: 'marketing', role: 'Marketing Head', title: 'Head of Marketing', name: '', exp: '', cred: '', bio: 'Enterprise brand positioning, technical collateral, and OEM/consultant outreach.', photo: '' },
+      { id: 'design', role: 'Design Head', title: 'Head of Design & Mechanical Engineering', name: '', exp: '', cred: '', bio: '0U/1U/FloorPDU chassis architecture, thermal ergonomics, and 4-in-1 hybrid outlet tooling.', photo: '' },
+      { id: 'rnd', role: 'R&D Head', title: 'Head of R&D & Embedded Systems', name: '', exp: '', cred: '', bio: 'Cortex A-5 controller firmware, ±1% ISO/IEC 62052-21 metrology, Redfish & SNMPv3 stack.', photo: '' },
+      { id: 'bizdev', role: 'Business Development', title: 'Head of Business Development', name: '', exp: '', cred: '', bio: 'System Integrator partnerships, MEP spec-in approvals, and hyperscale/semiconductor accounts.', photo: '' },
+      { id: 'qms', role: 'QMS & Batch Production', title: 'Head of QMS & Batch Production', name: '', exp: '', cred: '', bio: 'ISO 9001:2015 quality assurance, CE LVD compliance, and 100% electrical burn-in testing.', photo: '' }
+    ];
+
+    try {
+      const savedLeaders = localStorage.getItem('smagtronics_leaders_v1');
+      if (savedLeaders) {
+        const parsed = JSON.parse(savedLeaders);
+        leadershipRoles.forEach(item => {
+          const match = parsed.find(p => p.id === item.id);
+          if (match) Object.assign(item, match);
+        });
+      }
+    } catch (e) {}
+
+    let activeLeaderId = null;
+    let pendingLeaderPhoto = '';
+
+    function renderLeadership() {
+      const grid = document.getElementById('leadershipGrid');
+      if (!grid) return;
+      grid.innerHTML = leadershipRoles.map(l => `
+        <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden flex flex-col justify-between corp-shadow">
+          <div>
+            <div class="h-44 bg-[#05162A] flex items-center justify-center relative overflow-hidden">
+              ${l.photo
+                ? `<img src="${l.photo}" alt="${l.name || l.title}" class="w-full h-full object-cover" />`
+                : `<div class="flex flex-col items-center justify-center text-slate-400">
+                    <div class="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-2">
+                      <i data-lucide="user" class="w-8 h-8 text-amber-300"></i>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-300">Portrait Slot Ready</span>
+                  </div>`}
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#C27024] text-white text-[10px] font-mono font-bold uppercase">${l.role}</span>
+            </div>
+            <div class="p-4 space-y-2">
+              <div>
+                <div class="text-sm font-bold text-[#05162A]">${l.name || 'Name: [To Be Updated]'}</div>
+                <div class="text-xs font-semibold text-[#C27024]">${l.title}</div>
+              </div>
+              <div class="text-[11px] text-slate-600 space-y-1 pt-1 border-t border-slate-200">
+                <div><span class="font-semibold text-slate-800">Experience:</span> ${l.exp || 'Awaiting profile details'}</div>
+                <div><span class="font-semibold text-slate-800">Credentials:</span> ${l.cred || 'Awaiting certifications'}</div>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${l.bio}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4">
+            <button type="button" onclick="openLeaderModal('${l.id}')" class="w-full py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-[#05162A] transition-colors">
+              Upload Photo / Edit Credentials
+            </button>
+          </div>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openLeaderModal(id) {
+      const l = leadershipRoles.find(x => x.id === id);
+      if (!l) return;
+      activeLeaderId = id;
+      pendingLeaderPhoto = l.photo || '';
+      document.getElementById('leaderModalRoleBadge').textContent = l.title;
+      document.getElementById('leaderNameInput').value = l.name || '';
+      document.getElementById('leaderExpInput').value = l.exp || '';
+      document.getElementById('leaderCredInput').value = l.cred || '';
+      document.getElementById('leaderBioInput').value = l.bio || '';
+      document.getElementById('leaderPhotoInput').value = '';
+      document.getElementById('leaderModal').classList.remove('hidden');
+    }
+
+    function closeLeaderModal(e) {
+      if (!e || e.target.id === 'leaderModal') {
+        document.getElementById('leaderModal').classList.add('hidden');
+      }
+    }
+
+    function previewLeaderPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingLeaderPhoto = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveLeaderProfile(e) {
+      e.preventDefault();
+      const l = leadershipRoles.find(x => x.id === activeLeaderId);
+      if (!l) return;
+      l.name = document.getElementById('leaderNameInput').value.trim();
+      l.exp = document.getElementById('leaderExpInput').value.trim();
+      l.cred = document.getElementById('leaderCredInput').value.trim();
+      l.bio = document.getElementById('leaderBioInput').value.trim() || l.bio;
+      l.photo = pendingLeaderPhoto;
+      try {
+        localStorage.setItem('smagtronics_leaders_v1', JSON.stringify(leadershipRoles));
+      } catch (err) {}
+      renderLeadership();
+      closeLeaderModal();
+    }
+
+
+    const serverProfiles = {
+      b200_8: { name: 'NVIDIA DGX B200 (10U)', kw: 14.3, btu: 48794, kg: 145.0, u: 10, maxNodes: 4, defNodes: 3 },
+      h200_8: { name: 'NVIDIA DGX/HGX H200 (8U)', kw: 10.2, btu: 38557, kg: 130.45, u: 8, maxNodes: 4, defNodes: 3 },
+      mi300x: { name: 'AMD Instinct MI300X (8-GPU)', kw: 10.8, btu: 36850, kg: 120.0, u: 8, maxNodes: 4, defNodes: 3 },
+      ocp_opc: { name: 'OCP ORv3 Shelf / OPC Edge Node', kw: 26.5, btu: 90420, kg: 180.0, u: 12, maxNodes: 2, defNodes: 1 },
+      h200_4: { name: '4-GPU HGX H200 Node (4U)', kw: 5.6, btu: 19107, kg: 65.0, u: 4, maxNodes: 8, defNodes: 5 },
+      std_2u: { name: '2U Enterprise Server', kw: 1.2, btu: 4095, kg: 25.0, u: 2, maxNodes: 16, defNodes: 10 }
+    };
+    let activeSrv = 'h200_8';
+    let activeRed = '2N';
+    let activeArch = 'inrow';
+
+    function setArchMode(mode) {
+      activeArch = mode;
+      document.querySelectorAll('.arch-btn').forEach(btn => {
+        const active = btn.getAttribute('data-arch') === mode;
+        btn.className = active
+          ? 'arch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#C27024] text-white'
+          : 'arch-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0B2340] border border-slate-700 text-slate-300';
+      });
+      updateRackSizing();
+    }
+
+    function setServerProfile(key) {
+      activeSrv = key;
+      const p = serverProfiles[key];
+      const slider = document.getElementById('rackNodesInput');
+      slider.max = p.maxNodes;
+      slider.value = p.defNodes;
+      document.getElementById('rackNodesMax').textContent = `${p.maxNodes} max (${p.maxNodes * p.u}U)`;
+      document.querySelectorAll('.srv-btn').forEach(btn => {
+        const active = btn.getAttribute('data-srv') === key;
+        btn.className = active
+          ? 'srv-btn px-3 py-2 rounded-lg text-left text-xs border border-amber-400 bg-[#C27024] text-white font-semibold'
+          : 'srv-btn px-3 py-2 rounded-lg text-left text-xs border border-slate-700 bg-[#0B2340] text-slate-200 hover:border-slate-500';
+      });
+      updateRackSizing();
+    }
+
+    function setRackRedundancy(mode) {
+      activeRed = mode;
+      document.querySelectorAll('.red-btn').forEach(btn => {
+        const active = btn.getAttribute('data-red') === mode;
+        btn.className = active
+          ? 'red-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C27024] text-white'
+          : 'red-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0B2340] border border-slate-700 text-slate-300';
+      });
+      updateRackSizing();
+    }
+
+    function updateRackSizing() {
+      const p = serverProfiles[activeSrv];
+      const nodes = parseInt(document.getElementById('rackNodesInput').value, 10) || 1;
+      document.getElementById('rackNodesVal').textContent = nodes;
+      const totalKw = +(nodes * p.kw).toFixed(1);
+      const totalBtu = Math.round(nodes * p.btu);
+      const totalKg = +(nodes * p.kg).toFixed(1);
+      document.getElementById('szTotalKw').textContent = `${totalKw} kW`;
+      document.getElementById('szBtu').textContent = totalBtu >= 1000 ? `${(totalBtu / 1000).toFixed(1)}k BTU/h` : `${totalBtu} BTU/h`;
+      document.getElementById('szWeight').textContent = `${totalKg} kg`;
+
+      const feedPrefix = activeRed === '2N' ? '2×' : 'N+1';
+      let ipduRec = `${feedPrefix} SmagRack 32A 1-Ph Enterprise iPDU`;
+      if (totalKw > 22) {
+        ipduRec = `${feedPrefix} SmagRack 63A 3-Ph 415V Enterprise iPDU + FloorPDU`;
+      } else if (totalKw > 7.2) {
+        ipduRec = `${feedPrefix} SmagRack 32A 3-Ph 415V Enterprise iPDU (25 kVA)`;
+      }
+      document.getElementById('szIpdu').textContent = ipduRec;
+      const archNames = {
+        inrow: 'InRow DC Contained 42U × 1200mm + Aggregator + <4ms STS',
+        micro: 'Micro DC Sealed 42U Cabinet + ATS/STS + Aggregator',
+        ocp: 'OCP ORv3 / OPC-UA 42U Rack + Protocol Aggregator + STS'
+      };
+      document.getElementById('szRack').textContent = archNames[activeArch] || '42U × 800 × 1200 mm Smart Rack';
+      document.getElementById('szSensors').textContent = totalKw > 15
+        ? '2× Temp (ΔT), Humidity, Door Contact & Leak/Smoke Bus'
+        : 'Inlet Temp, Humidity & Cabinet Door Sensor';
+    }
+
+    function requestSizedRackRfq() {
+      const p = serverProfiles[activeSrv];
+      const nodes = document.getElementById('rackNodesInput').value;
+      const totalKw = document.getElementById('szTotalKw').textContent;
+      const ipdu = document.getElementById('szIpdu').textContent;
+      openDemoWithSku(`${nodes}x ${p.name} (${totalKw}) | ${ipdu}`);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateRackSizing();
+      filterBenchmark('all');
+      filterDocs('all');
+      renderLeadership();
+      renderConfig();
+      filterGallery('all');
+      renderSimOutlets();
+      filterApi('all');
+      filterLogs('ALL');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-

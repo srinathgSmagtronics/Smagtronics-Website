@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smagtronics SmagRack — Document Download &amp; Lead Request</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-[#05162A] text-white border-b border-slate-800 py-4 px-6">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="assets/Smagtronics Logo PNG_1.webp" alt="Smagtronics" class="h-10 w-auto rounded object-contain" />
+        <span class="text-sm font-bold tracking-wide">SMAGTRONICS &middot; Document Center</span>
+      </a>
+      <a href="smagrack.html" class="text-xs font-semibold text-amber-300 hover:text-white">&larr; Back to SmagRack Site</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto w-full px-4 py-10 flex-1">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <span class="text-xs font-mono font-bold uppercase text-[#C27024]">Tender &amp; Compliance Downloads</span>
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#05162A] mt-1">Request Datasheets, Manuals &amp; Certificates</h1>
+      <p class="text-sm text-slate-600 mt-2">Enter your contact details and select any document below. Your inquiry is logged for <strong>sales@smagtronics.com</strong> and your PDF download starts immediately.</p>
+
+      <form id="dlForm" class="mt-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input id="fName" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="Your full name" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
+            <input id="fEmail" type="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="name@company.com" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Company / Organization *</label>
+            <input id="fCompany" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="Company name" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Select Document *</label>
+            <select id="fDoc" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+              <option value="Smagtronics_DataCentre_Power_Portfolio_Overall_Active_Passive_Both.pdf">Data Centre Power Portfolio (16 Pages)</option>
+              <option value="Comparison_Matrix_ENLogic_Smagtronics_APC.pdf">Comparison Matrix: Smagtronics vs enLogic &amp; APC</option>
+              <option value="SMAGTRONICS_CE_PDUs.pdf">CE LVD Certificate (26ZEEA0125C)</option>
+              <option value="PDU_Test_Certificate_SMG-PDU-32A-3PH-O18-A9-B9-M1-N0-OV.pdf">Factory Test Certificate (PDU-TC-00002)</option>
+              <option value="Smagtronics_iPDU_Datasheet_3Phase_415V.pdf">SmagRack iPDU 3-Phase 415V Datasheet</option>
+              <option value="Smagtronics_iPDU_Datasheet_C13(38)_C19(6).pdf">SmagRack iPDU C13(38) + C19(6) Datasheet</option>
+              <option value="SmagRack_Smart_PDU_Datasheet.pdf">SmagRack Smart PDU Datasheet</option>
+              <option value="Smagtronics_32A_1Phase_Rack_PDU_NoMetering_NoLock_Datasheetss.pdf">32A 1-Phase Basic Rack PDU Datasheet</option>
+              <option value="Smagrack I-Pdu Customer Manual V1.pdf">SmagRack iPDU Customer Manual V1.0</option>
+              <option value="SmagRacks_Controller_REST_API_Endpoints.pdf">Controller REST API Endpoints Guide</option>
+              <option value="SMAGRACK_LOG_RECORDER.pdf">SmagRack Log Recorder Utility Guide</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Message / Project Requirement *</label>
+          <textarea id="fMsg" rows="3" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="Tell us about your rack count, server setup (H200/B200/MI300X/OCP), or target timeline..."></textarea>
+        </div>
+        <button type="submit" class="px-6 py-3 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-sm">Log Lead &amp; Download PDF</button>
+        <div id="fStatus" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL below:
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHsN8n5eH3uW0g1lxLQakiwJGVYBjQUnASsML6XAwT92Irt8CKZrOEK1KAH5CbkR_4/exec';
+
+    document.getElementById('dlForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const email = document.getElementById('fEmail').value.trim();
+      const company = document.getElementById('fCompany').value.trim();
+      const file = document.getElementById('fDoc').value;
+      const msg = document.getElementById('fMsg').value.trim();
+
+      const payload = { type: 'Document Download', name, email, company, item: file, message: msg, page: window.location.href };
+      const subject = encodeURIComponent(`SmagRack Document Lead: ${file} — ${name} (${company})`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\nDocument: ${file}\nMessage: ${msg}`);
+      const mailto = `mailto:sales@smagtronics.com?subject=${subject}&body=${body}`;
+
+      const a = document.createElement('a');
+      a.href = 'assets/docs/' + encodeURIComponent(file);
+      a.download = file;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      const st = document.getElementById('fStatus');
+      if (GOOGLE_SHEET_WEBHOOK_URL) {
+        fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        st.innerHTML = `<strong>Thank you, ${name}!</strong> Your lead has been logged to our Google Sheet and your PDF download has started.`;
+      } else {
+        st.innerHTML = `<strong>Thank you, ${name}!</strong> Your PDF download has started. <a href="${mailto}" class="underline font-semibold text-[#05162A]">Click here to email sales@smagtronics.com</a>.`;
+        window.location.href = mailto;
+      }
+      st.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

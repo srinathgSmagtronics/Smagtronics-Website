@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smagtronics India Exhibitions 2027 — ELECRAMA &amp; Data Centre Expo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-[#05162A] text-white border-b border-slate-800 py-4 px-6">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="assets/Smagtronics Logo PNG_1.webp" alt="Smagtronics" class="h-10 w-auto rounded object-contain" />
+        <div>
+          <div class="text-sm font-bold tracking-wide">SMAGTRONICS</div>
+          <div class="text-[11px] text-amber-300">India Exhibitions 2027</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-4 text-xs font-semibold">
+        <a href="index.html" class="text-slate-300 hover:text-white">&larr; Main Website</a>
+        <a href="download.html" class="text-amber-300 hover:text-white">Document Center</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto w-full px-4 py-10 space-y-8 flex-1">
+    <div>
+      <span class="text-xs font-mono font-bold uppercase text-[#C27024]">Meet Our Engineering Team Across India</span>
+      <h1 class="text-3xl font-bold text-[#05162A] mt-1">Smagtronics Exhibitions &amp; Live Demos — 2027</h1>
+      <p class="text-sm text-slate-600 mt-2 max-w-2xl">Schedule a one-on-one meeting with our leadership and engineering team for live demonstrations of SmagRack iPDUs, Smag_Aggregator IoT, Transfer Switches (ATS/STS), and modular In-Row / Micro DC architectures.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold uppercase">17th Edition &middot; IEEMA</span>
+            <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 text-[11px] font-semibold">20–24 February 2027</span>
+          </div>
+          <h2 class="text-2xl font-bold text-[#05162A]">ELECRAMA 2027</h2>
+          <p class="text-xs font-semibold text-[#C27024] mt-1">India Expo Mart, Knowledge Park II, Greater Noida (Delhi NCR)</p>
+          <p class="text-xs text-slate-600 mt-3 leading-relaxed">IEEMA's flagship electrical and allied industries exhibition (Theme: <em>&ldquo;Harnessing the Power of I&rdquo;</em>, Partner Country: Germany). Open 10:00 AM – 6:00 PM daily across power T&amp;D, smart grids, digital energy, smart metering, energy storage, and automation.</p>
+          <p class="text-[11px] text-slate-500 mt-3"><strong>Official link:</strong> <a href="https://elecrama.com/" target="_blank" rel="noopener" class="underline text-[#05162A]">elecrama.com</a></p>
+        </div>
+        <button type="button" onclick="selectExpo('ELECRAMA 2027 (20-24 Feb, Greater Noida)')" class="mt-5 w-full py-2.5 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white text-xs font-semibold">Book Meeting at ELECRAMA 2027</button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold uppercase">Exhibitions India Group</span>
+            <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 text-[11px] font-semibold">23–25 March 2027</span>
+          </div>
+          <h2 class="text-2xl font-bold text-[#05162A]">Data Centre India Expo 2027</h2>
+          <p class="text-xs font-semibold text-[#C27024] mt-1">Bharat Mandapam, Pragati Maidan, Mathura Road, New Delhi</p>
+          <p class="text-xs text-slate-600 mt-3 leading-relaxed">Premier trade exhibition for India's data centre and digital infrastructure boom (10:00 AM – 6:00 PM daily). Showcasing AI-ready power distribution, cooling &amp; thermal management, DCIM, and hyperscale reliability.</p>
+          <p class="text-[11px] text-slate-500 mt-3"><strong>Highlight:</strong> Live Smag_Aggregator, H200/B200 Smart Racks &amp; Micro DC concepts.</p>
+        </div>
+        <button type="button" onclick="selectExpo('Data Centre India Expo 2027 (23-25 Mar, New Delhi)')" class="mt-5 w-full py-2.5 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white text-xs font-semibold">Book Meeting at Data Centre Expo 2027</button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <h2 class="text-xl font-bold text-[#05162A]">Pre-Book a Booth Meeting</h2>
+      <p class="text-xs text-slate-600 mt-1">Submit your preferred exhibition and time—our team will confirm our exact Hall &amp; Booth number by email.</p>
+      <form id="expoForm" class="mt-5 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+            <input id="eName" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="Your full name" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
+            <input id="eEmail" type="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="name@company.com" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Company / Organization *</label>
+            <input id="eCompany" type="text" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="Company name" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Exhibition *</label>
+            <select id="eShow" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+              <option value="ELECRAMA 2027 (20-24 Feb, Greater Noida)">ELECRAMA 2027 (20–24 Feb, Greater Noida)</option>
+              <option value="Data Centre India Expo 2027 (23-25 Mar, New Delhi)">Data Centre India Expo 2027 (23–25 Mar, New Delhi)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Message / Preferred Day &amp; Interest</label>
+          <textarea id="eMsg" rows="2" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" placeholder="e.g. Day 2 afternoon — interested in 63A 3-Ph iPDUs and Smag_Aggregator demo"></textarea>
+        </div>
+        <button type="submit" class="px-6 py-3 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-sm">Request Booth Appointment</button>
+        <div id="eStatus" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 p-3.5 text-sm text-emerald-900"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHsN8n5eH3uW0g1lxLQakiwJGVYBjQUnASsML6XAwT92Irt8CKZrOEK1KAH5CbkR_4/exec';
+    function selectExpo(val) {
+      document.getElementById('eShow').value = val;
+      document.getElementById('expoForm').scrollIntoView({ behavior: 'smooth' });
+    }
+    document.getElementById('expoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('eName').value.trim();
+      const email = document.getElementById('eEmail').value.trim();
+      const company = document.getElementById('eCompany').value.trim();
+      const show = document.getElementById('eShow').value;
+      const msg = document.getElementById('eMsg').value.trim();
+
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'Expo Meeting Request', name, email, company, item: show, message: msg, page: window.location.href })
+      });
+
+      const st = document.getElementById('eStatus');
+      st.innerHTML = `<strong>Thank you, ${name}!</strong> Your meeting request for <strong>${show}</strong> has been logged for sales@smagtronics.com.`;
+      st.classList.remove('hidden');
+      document.getElementById('expoForm').reset();
+    });
+  </script>
+</body>
+</html>
