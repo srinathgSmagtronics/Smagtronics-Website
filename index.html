@@ -52,43 +52,6 @@
   </div>
 
   <!-- Leader Profile & Photo Upload Modal -->
-  <div id="leaderModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLeaderModal(event)">
-    <div class="max-w-lg w-full bg-white border border-slate-200 rounded-xl p-6 shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex items-start justify-between">
-        <div>
-          <span id="leaderModalRoleBadge" class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-[#05162A] text-amber-300"></span>
-          <h3 class="text-lg font-bold text-[#05162A] mt-2">Update Leadership Profile</h3>
-        </div>
-        <button type="button" onclick="closeLeaderModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
-      <form id="leaderForm" onsubmit="saveLeaderProfile(event)" class="space-y-3.5 mt-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Portrait Photograph</label>
-          <input type="file" id="leaderPhotoInput" accept="image/*" onchange="previewLeaderPhoto(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#05162A] file:text-white hover:file:bg-[#0B2340]" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
-          <input type="text" id="leaderNameInput" placeholder="Enter full name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#05162A]" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Experience &amp; Domain</label>
-          <input type="text" id="leaderExpInput" placeholder="e.g. 20+ Years in Switchgear, SCADA & Power Electronics" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#05162A]" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Academic &amp; Technical Credentials</label>
-          <input type="text" id="leaderCredInput" placeholder="e.g. B.E. Electrical, ISO 9001 Lead Auditor" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#05162A]" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Executive Bio / Responsibility</label>
-          <textarea id="leaderBioInput" rows="3" placeholder="Brief summary of leadership track record and accountability..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#05162A]"></textarea>
-        </div>
-        <div class="flex items-center justify-end gap-3 pt-2">
-          <button type="button" onclick="closeLeaderModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white text-xs font-semibold">Save Profile</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <script>
     tailwind.config = {
@@ -122,6 +85,10 @@
       box-shadow: 0 4px 24px -4px rgba(5, 22, 42, 0.08), 0 1px 4px -1px rgba(5, 22, 42, 0.04);
     }
   </style>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 </head>
 <body class="antialiased selection:bg-amber-100 selection:text-slate-900 overflow-x-hidden">
 
@@ -182,7 +149,6 @@
       <a href="#downloads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Certificates &amp; Docs</a>
       <a href="#selector" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Configurator</a>
       <a href="#deployments" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Deployments</a>
-      <a href="#leadership" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Leadership</a>
       <a href="#expos" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-[#C27024] hover:bg-amber-50">Expos 2027 (ELECRAMA &amp; DC Expo)</a>
       <a href="#telemetry" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">API &amp; Logs</a>
       <button type="button" onclick="toggleMobileMenu(); openDemoModal();" class="w-full mt-2 px-4 py-2.5 rounded-lg bg-[#05162A] text-white font-semibold text-sm">Request Evaluation / RFQ</button>
@@ -1148,21 +1114,6 @@
   </section>
 
   <!-- Software, REST API & Log Recorder Ecosystem -->
-  <!-- Leadership & Key Engineering Credentials -->
-  <section id="leadership" class="py-16 bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-[#C27024] mb-2">Executive &amp; Engineering Accountability</div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">Leadership &amp; Key Team Credentials</h2>
-          <p class="mt-2 text-slate-600 text-sm max-w-2xl">Meet the leadership, R&amp;D, design, and quality assurance heads behind Smagtronics. Click any card to upload portrait photographs and populate verified executive credentials.</p>
-        </div>
-        <span class="px-3.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-[#05162A] shrink-0">7 Core Leadership &amp; Engineering Roles</span>
-      </div>
-
-      <div id="leadershipGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
-    </div>
-  </section>
 
   <section id="telemetry" class="py-16 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1950,117 +1901,6 @@
       URL.revokeObjectURL(url);
     }
 
-
-    const leadershipRoles = [
-      { id: 'founder', role: 'Founder', title: 'Founder & Managing Director', name: '', exp: '', cred: '', bio: 'Strategic vision, 20-year power automation heritage, and enterprise customer governance.', photo: '' },
-      { id: 'cofounder', role: 'Co-Founder', title: 'Co-Founder & Director', name: '', exp: '', cred: '', bio: 'Operations leadership, capital equipment scaling, and turnkey data center execution.', photo: '' },
-      { id: 'marketing', role: 'Marketing Head', title: 'Head of Marketing', name: '', exp: '', cred: '', bio: 'Enterprise brand positioning, technical collateral, and OEM/consultant outreach.', photo: '' },
-      { id: 'design', role: 'Design Head', title: 'Head of Design & Mechanical Engineering', name: '', exp: '', cred: '', bio: '0U/1U/FloorPDU chassis architecture, thermal ergonomics, and 4-in-1 hybrid outlet tooling.', photo: '' },
-      { id: 'rnd', role: 'R&D Head', title: 'Head of R&D & Embedded Systems', name: '', exp: '', cred: '', bio: 'Cortex A-5 controller firmware, ±1% ISO/IEC 62052-21 metrology, Redfish & SNMPv3 stack.', photo: '' },
-      { id: 'bizdev', role: 'Business Development', title: 'Head of Business Development', name: '', exp: '', cred: '', bio: 'System Integrator partnerships, MEP spec-in approvals, and hyperscale/semiconductor accounts.', photo: '' },
-      { id: 'qms', role: 'QMS & Batch Production', title: 'Head of QMS & Batch Production', name: '', exp: '', cred: '', bio: 'ISO 9001:2015 quality assurance, CE LVD compliance, and 100% electrical burn-in testing.', photo: '' }
-    ];
-
-    try {
-      const savedLeaders = localStorage.getItem('smagtronics_leaders_v1');
-      if (savedLeaders) {
-        const parsed = JSON.parse(savedLeaders);
-        leadershipRoles.forEach(item => {
-          const match = parsed.find(p => p.id === item.id);
-          if (match) Object.assign(item, match);
-        });
-      }
-    } catch (e) {}
-
-    let activeLeaderId = null;
-    let pendingLeaderPhoto = '';
-
-    function renderLeadership() {
-      const grid = document.getElementById('leadershipGrid');
-      if (!grid) return;
-      grid.innerHTML = leadershipRoles.map(l => `
-        <div class="rounded-xl bg-slate-50 border border-slate-200 overflow-hidden flex flex-col justify-between corp-shadow">
-          <div>
-            <div class="h-44 bg-[#05162A] flex items-center justify-center relative overflow-hidden">
-              ${l.photo
-                ? `<img src="${l.photo}" alt="${l.name || l.title}" class="w-full h-full object-cover" />`
-                : `<div class="flex flex-col items-center justify-center text-slate-400">
-                    <div class="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-2">
-                      <i data-lucide="user" class="w-8 h-8 text-amber-300"></i>
-                    </div>
-                    <span class="text-[11px] font-mono text-slate-300">Portrait Slot Ready</span>
-                  </div>`}
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#C27024] text-white text-[10px] font-mono font-bold uppercase">${l.role}</span>
-            </div>
-            <div class="p-4 space-y-2">
-              <div>
-                <div class="text-sm font-bold text-[#05162A]">${l.name || 'Name: [To Be Updated]'}</div>
-                <div class="text-xs font-semibold text-[#C27024]">${l.title}</div>
-              </div>
-              <div class="text-[11px] text-slate-600 space-y-1 pt-1 border-t border-slate-200">
-                <div><span class="font-semibold text-slate-800">Experience:</span> ${l.exp || 'Awaiting profile details'}</div>
-                <div><span class="font-semibold text-slate-800">Credentials:</span> ${l.cred || 'Awaiting certifications'}</div>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">${l.bio}</p>
-            </div>
-          </div>
-          <div class="px-4 pb-4">
-            <button type="button" onclick="openLeaderModal('${l.id}')" class="w-full py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-[#05162A] transition-colors">
-              Upload Photo / Edit Credentials
-            </button>
-          </div>
-        </div>
-      `).join('');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function openLeaderModal(id) {
-      const l = leadershipRoles.find(x => x.id === id);
-      if (!l) return;
-      activeLeaderId = id;
-      pendingLeaderPhoto = l.photo || '';
-      document.getElementById('leaderModalRoleBadge').textContent = l.title;
-      document.getElementById('leaderNameInput').value = l.name || '';
-      document.getElementById('leaderExpInput').value = l.exp || '';
-      document.getElementById('leaderCredInput').value = l.cred || '';
-      document.getElementById('leaderBioInput').value = l.bio || '';
-      document.getElementById('leaderPhotoInput').value = '';
-      document.getElementById('leaderModal').classList.remove('hidden');
-    }
-
-    function closeLeaderModal(e) {
-      if (!e || e.target.id === 'leaderModal') {
-        document.getElementById('leaderModal').classList.add('hidden');
-      }
-    }
-
-    function previewLeaderPhoto(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        pendingLeaderPhoto = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveLeaderProfile(e) {
-      e.preventDefault();
-      const l = leadershipRoles.find(x => x.id === activeLeaderId);
-      if (!l) return;
-      l.name = document.getElementById('leaderNameInput').value.trim();
-      l.exp = document.getElementById('leaderExpInput').value.trim();
-      l.cred = document.getElementById('leaderCredInput').value.trim();
-      l.bio = document.getElementById('leaderBioInput').value.trim() || l.bio;
-      l.photo = pendingLeaderPhoto;
-      try {
-        localStorage.setItem('smagtronics_leaders_v1', JSON.stringify(leadershipRoles));
-      } catch (err) {}
-      renderLeadership();
-      closeLeaderModal();
-    }
-
-
     const serverProfiles = {
       b200_8: { name: 'NVIDIA DGX B200 (10U)', kw: 14.3, btu: 48794, kg: 145.0, u: 10, maxNodes: 4, defNodes: 3 },
       h200_8: { name: 'NVIDIA DGX/HGX H200 (8U)', kw: 10.2, btu: 38557, kg: 130.45, u: 8, maxNodes: 4, defNodes: 3 },
@@ -2153,7 +1993,6 @@
       updateRackSizing();
       filterBenchmark('all');
       filterDocs('all');
-      renderLeadership();
       renderConfig();
       filterGallery('all');
       renderSimOutlets();
