@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smagtronics Branch Circuit Power Monitoring (BCPM)</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-[#05162A] text-white border-b border-slate-800 py-4 px-6">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="assets/Smagtronics Logo PNG_1.webp" alt="Smagtronics" class="h-10 w-auto rounded object-contain" />
+        <div>
+          <div class="text-sm font-bold tracking-wide">SMAGTRONICS</div>
+          <div class="text-[11px] text-amber-300">Branch Circuit Power Monitoring (BCPM)</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-4 text-xs font-semibold">
+        <a href="index.html" class="text-slate-300 hover:text-white">&larr; Main Website</a>
+        <a href="expos.html" class="text-slate-300 hover:text-white">Expos 2027</a>
+        <a href="download.html" class="text-amber-300 hover:text-white">Document Center</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-10 space-y-8 flex-1">
+    <div class="bg-[#05162A] text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <span class="text-[11px] font-mono font-bold uppercase text-amber-300">Data Center Power Intelligence</span>
+        <h1 class="text-2xl sm:text-3xl font-bold mt-1">Branch Circuit Power Monitoring (BCPM)</h1>
+        <p class="text-sm text-slate-300 mt-2">Ensure continuous uptime across up to 2,395 CTs (32 units, 64 inputs/concentrator) with retrofit split-core CTs, modular 64/32/16/8-Channel DataConcentrators, and ISO 50001 energy analytics.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href="assets/docs/SmagTronics_Branch_Circuit_Power_Monitoring_Catalog_for_DataCenters.pdf" download class="px-4 py-2.5 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white text-xs font-semibold">Download Catalog PDF</a>
+        <a href="assets/docs/SmagTronics_GADrawing_Representation_DataConcentratorModules.pdf" download class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">Download GA PDF</a>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 text-center"><div class="text-2xl font-bold font-mono text-[#05162A]">2,395 CTs</div><div class="text-xs text-slate-600 mt-0.5">Deployed Across 32 Units</div></div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 text-center"><div class="text-2xl font-bold font-mono text-[#C27024]">64 Ch / Unit</div><div class="text-xs text-slate-600 mt-0.5">Max CT Inputs per Master</div></div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 text-center"><div class="text-2xl font-bold font-mono text-[#05162A]">120 Circuits</div><div class="text-xs text-slate-600 mt-0.5">HD Power Monitor Cap</div></div>
+      <div class="bg-white rounded-xl border border-slate-200 p-4 text-center"><div class="text-2xl font-bold font-mono text-emerald-700">6+ Protocols</div><div class="text-xs text-slate-600 mt-0.5">Modbus · SNMPv3 · REST · MQTT</div></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden"><img src="assets/bcpm_ga_64ch.png" alt="64-Ch BCPM" class="w-full h-56 object-contain p-3" /><div class="px-4 py-3 border-t text-sm font-bold text-[#05162A]">64-Channel Master BCPM (Dual GbE)</div></div>
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden"><img src="assets/bcpm_ga_32ch.png" alt="32-Ch BCPM" class="w-full h-56 object-contain p-3" /><div class="px-4 py-3 border-t text-sm font-bold text-[#05162A]">32-Channel Master BCPM (Dual GbE)</div></div>
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden"><img src="assets/bcpm_ga_16ch.png" alt="16-Ch BCPM" class="w-full h-56 object-contain p-3" /><div class="px-4 py-3 border-t text-sm font-bold text-[#05162A]">16-Channel Slave BCPM Module</div></div>
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden"><img src="assets/bcpm_ga_8ch.png" alt="8-Ch BCPM" class="w-full h-56 object-contain p-3" /><div class="px-4 py-3 border-t text-sm font-bold text-[#05162A]">8-Channel Slave BCPM Module</div></div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <h2 class="text-xl font-bold text-[#05162A]">Request a BCPM Package Quote</h2>
+      <form id="bcpmForm" class="mt-4 grid sm:grid-cols-2 gap-4">
+        <input id="bName" type="text" required placeholder="Full Name *" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+        <input id="bEmail" type="email" required placeholder="Work Email *" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+        <input id="bCompany" type="text" required placeholder="Company / Organization *" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm" />
+        <select id="bModel" class="px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+          <option>64-Channel Master BCPM</option>
+          <option>32-Channel Master BCPM</option>
+          <option>16-Channel Slave BCPM</option>
+          <option>8-Channel Slave BCPM</option>
+          <option>Full Multi-Unit DataConcentrator Package</option>
+        </select>
+        <textarea id="bMsg" rows="2" placeholder="Number of circuits / racks / retrofit vs new build..." class="sm:col-span-2 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
+        <button type="submit" class="sm:col-span-2 px-6 py-3 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white font-semibold text-sm">Submit BCPM Inquiry</button>
+        <div id="bStatus" class="hidden sm:col-span-2 rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-900"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHsN8n5eH3uW0g1lxLQakiwJGVYBjQUnASsML6XAwT92Irt8CKZrOEK1KAH5CbkR_4/exec';
+    document.getElementById('bcpmForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const email = document.getElementById('bEmail').value.trim();
+      const company = document.getElementById('bCompany').value.trim();
+      const model = document.getElementById('bModel').value;
+      const msg = document.getElementById('bMsg').value.trim();
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'BCPM Inquiry', name, email, company, item: model, message: msg, page: window.location.href })
+      });
+      const st = document.getElementById('bStatus');
+      st.innerHTML = `<strong>Thank you, ${name}!</strong> Your BCPM inquiry for <strong>${model}</strong> has been logged for sales@smagtronics.com.`;
+      st.classList.remove('hidden');
+      document.getElementById('bcpmForm').reset();
+    });
+  </script>
+</body>
+</html>
