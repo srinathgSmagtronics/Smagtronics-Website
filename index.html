@@ -122,6 +122,7 @@
         <!-- Desktop Nav -->
         <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] font-medium text-slate-700 whitespace-nowrap">
           <a href="#portfolio" class="hover:text-[#05162A] transition-colors">Portfolio</a>
+          <a href="#bcpm" class="hover:text-[#05162A] transition-colors text-[#C27024] font-semibold">BCPM</a>
           <a href="#smart-rack" class="hover:text-[#05162A] transition-colors">H200 &amp; Smart Racks</a>
           <a href="#benchmark" class="hover:text-[#05162A] transition-colors">Benchmark</a>
           <a href="#downloads" class="hover:text-[#05162A] transition-colors">Certs &amp; Docs</a>
@@ -144,6 +145,7 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5">
       <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Power Portfolio</a>
+      <a href="#bcpm" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-[#C27024] hover:bg-amber-50">Branch Circuit Monitoring (BCPM)</a>
       <a href="#smart-rack" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">H200 &amp; Smart Racks</a>
       <a href="#benchmark" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Tier-1 Benchmark</a>
       <a href="#downloads" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Certificates &amp; Docs</a>
@@ -496,6 +498,238 @@
             <button type="button" onclick="downloadDoc('portfolio')" class="px-4 py-2.5 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white text-xs font-semibold shrink-0 transition-colors">
               Download Full Portfolio PDF
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branch Circuit Power Monitoring (BCPM) Package -->
+  <section id="bcpm" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#05162A] text-amber-300 text-[11px] font-mono font-bold uppercase tracking-wider mb-3">
+            New Portfolio Package &middot; BCPM
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#05162A]">Branch Circuit Power Monitoring (BCPM) &amp; DataConcentrator</h2>
+          <p class="mt-2 text-slate-600 text-sm sm:text-base">Scale granular circuit-level power visibility across your entire facility—from incoming feeds and tap-off boxes to individual server racks—using modular <strong>64 / 32 / 16 / 8-Channel</strong> DataConcentrators and retrofit-friendly split-core Current Transformers (CTs).</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="bcpm.html" class="px-4 py-2 rounded-lg border border-[#05162A] text-[#05162A] hover:bg-slate-100 text-xs font-semibold transition-colors">Open Full BCPM Page &rarr;</a>
+          <button type="button" onclick="downloadDoc('bcpm_catalog')" class="px-4 py-2 rounded-lg bg-[#05162A] hover:bg-[#0B2340] text-white text-xs font-semibold transition-colors">Download BCPM Catalog</button>
+          <button type="button" onclick="downloadDoc('bcpm_ga')" class="px-4 py-2 rounded-lg bg-[#C27024] hover:bg-[#D97706] text-white text-xs font-semibold transition-colors">Download GA Drawings</button>
+        </div>
+      </div>
+
+      <!-- Key Scale KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
+          <div class="text-2xl font-bold font-mono text-[#05162A]">2,395 CTs</div>
+          <div class="text-xs text-slate-600 mt-0.5">Reference Scale Across 32 Units</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
+          <div class="text-2xl font-bold font-mono text-[#C27024]">64 Ch / Unit</div>
+          <div class="text-xs text-slate-600 mt-0.5">Max CT Inputs per Concentrator</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
+          <div class="text-2xl font-bold font-mono text-[#05162A]">120 Circuits</div>
+          <div class="text-xs text-slate-600 mt-0.5">High-Density Power Monitor Cap</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center">
+          <div class="text-2xl font-bold font-mono text-emerald-700">ISO 50001</div>
+          <div class="text-xs text-slate-600 mt-0.5">Energy &amp; Uptime Optimization</div>
+        </div>
+      </div>
+
+      <!-- BCPM Interactive Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 mb-6">
+        <button type="button" onclick="setBcpmTab('arch')" data-bcpmtab="arch" class="bcpm-tab px-4 py-2 rounded-lg text-xs font-semibold bg-[#05162A] text-white">Architecture &amp; Metrics</button>
+        <button type="button" onclick="setBcpmTab('modules')" data-bcpmtab="modules" class="bcpm-tab px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200">Module Sizes (64/32/16/8-Ch)</button>
+        <button type="button" onclick="setBcpmTab('protocols')" data-bcpmtab="protocols" class="bcpm-tab px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200">Protocols &amp; Benefits</button>
+        <button type="button" onclick="setBcpmTab('drawings')" data-bcpmtab="drawings" class="bcpm-tab px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200">GA Drawings (4 Sheets)</button>
+      </div>
+
+      <!-- Tab 1: Architecture & Metrics -->
+      <div id="bcpmPanel-arch" class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <h3 class="text-base font-bold text-[#05162A]">Three-Tier Monitoring Architecture</h3>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <span class="text-[10px] font-mono font-bold uppercase text-[#C27024]">Tier 1 &middot; Sensing</span>
+              <h4 class="text-sm font-bold text-[#05162A] mt-1">Split-Core CTs</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Retrofit-friendly clamp-on CTs install around live conductors with zero downtime at PDUs and tap-off boxes.</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <span class="text-[10px] font-mono font-bold uppercase text-[#C27024]">Tier 2 &middot; Aggregation</span>
+              <h4 class="text-sm font-bold text-[#05162A] mt-1">DataConcentrator</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Consolidates up to 64 CT inputs locally per unit, reducing network overhead while maintaining 24&times;7 reliability.</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <span class="text-[10px] font-mono font-bold uppercase text-[#C27024]">Tier 3 &middot; Storage</span>
+              <h4 class="text-sm font-bold text-[#05162A] mt-1">Central Server &amp; DB</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Stores historical kWh, load trends, power factor &amp; alarm records for chargeback and capacity planning.</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-[#05162A] text-white p-5">
+            <div class="text-xs font-mono uppercase tracking-wider text-amber-300 mb-2">Why a DataConcentrator Layer?</div>
+            <p class="text-xs text-slate-200 leading-relaxed">Connecting 2,395 CTs directly to a central server creates network congestion and single points of failure. Deploying modular Smagtronics DataConcentrators in parallel (up to 64 CTs each) delivers low-latency consolidated streams with linear scalability as your facility expands.</p>
+          </div>
+        </div>
+        <div class="lg:col-span-5 rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+          <h3 class="text-base font-bold text-[#05162A]">Real-Time Electrical Parameters</h3>
+          <div class="grid grid-cols-1 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong class="text-[#05162A]">Voltage (V) &amp; Current (A):</strong> Real-time per-circuit potential &amp; flow for over-current detection.</div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong class="text-[#05162A]">Apparent &amp; Active Power (VA/W):</strong> Instantaneous demand &amp; real load analysis.</div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong class="text-[#05162A]">Power Factor (PF) &amp; Frequency (Hz):</strong> Identifies reactive inefficiencies &amp; supply stability.</div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong class="text-[#05162A]">Cumulative Energy (kWh):</strong> Billing-grade tracking, tenant chargeback &amp; sustainability audits.</div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200"><strong class="text-[#05162A]">Proactive Threshold Alarms:</strong> Configurable limits prevent shortfalls before outages escalate.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Module Sizes -->
+      <div id="bcpmPanel-modules" class="hidden grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-xl bg-slate-50 border-2 border-[#05162A] p-5 flex flex-col justify-between corp-shadow">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-[#05162A] text-amber-300 text-[10px] font-mono font-bold uppercase">Master Unit</span>
+            <h3 class="text-lg font-bold text-[#05162A] mt-2">64-Channel BCPM</h3>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+              <li>&bull; 64 CT inputs (4&times;16 screw-terminal blocks)</li>
+              <li>&bull; Dual Gigabit Ethernet (1000Base-T)</li>
+              <li>&bull; Slave Input port for expansion</li>
+              <li>&bull; 120/240 VAC, 50/60 Hz &middot; Fused &middot; Power LED</li>
+              <li>&bull; Belden 8760 (or equiv.) 2-wire CT cabling</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('BCPM 64-Channel DataConcentrator')" class="mt-4 w-full py-2 rounded-lg bg-[#05162A] text-white text-xs font-semibold">Request 64-Ch Quote</button>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-col justify-between corp-shadow">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-[#05162A] text-amber-300 text-[10px] font-mono font-bold uppercase">Master Unit</span>
+            <h3 class="text-lg font-bold text-[#05162A] mt-2">32-Channel BCPM</h3>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+              <li>&bull; 32 CT inputs (2&times;16 screw-terminal blocks)</li>
+              <li>&bull; Dual Gigabit Ethernet (1000Base-T)</li>
+              <li>&bull; Slave Input port for cascading</li>
+              <li>&bull; 230V AC inlet &middot; Fused &middot; Power ON LED</li>
+              <li>&bull; Ideal for mid-density PDUs &amp; panels</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('BCPM 32-Channel DataConcentrator')" class="mt-4 w-full py-2 rounded-lg bg-[#05162A] text-white text-xs font-semibold">Request 32-Ch Quote</button>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-col justify-between corp-shadow">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-mono font-bold uppercase">Expansion Slave</span>
+            <h3 class="text-lg font-bold text-[#05162A] mt-2">16-Channel BCPM</h3>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+              <li>&bull; 16 CT inputs (screw-terminal blocks)</li>
+              <li>&bull; Slave Output to Master DataConcentrator</li>
+              <li>&bull; Compact enclosure for tap-off boxes</li>
+              <li>&bull; 230V AC inlet &middot; Fused &middot; Power ON LED</li>
+              <li>&bull; Cost-effective branch expansion</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('BCPM 16-Channel Slave Module')" class="mt-4 w-full py-2 rounded-lg bg-[#C27024] text-white text-xs font-semibold">Request 16-Ch Quote</button>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-col justify-between corp-shadow">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-mono font-bold uppercase">Expansion Slave</span>
+            <h3 class="text-lg font-bold text-[#05162A] mt-2">8-Channel BCPM</h3>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+              <li>&bull; 8 CT inputs (screw-terminal block)</li>
+              <li>&bull; Slave Output to Master DataConcentrator</li>
+              <li>&bull; Ultra-compact footprint for edge panels</li>
+              <li>&bull; 230V AC inlet &middot; Fused &middot; Power ON LED</li>
+              <li>&bull; Supports small feeder extensions</li>
+            </ul>
+          </div>
+          <button type="button" onclick="openDemoWithSku('BCPM 8-Channel Slave Module')" class="mt-4 w-full py-2 rounded-lg bg-[#C27024] text-white text-xs font-semibold">Request 8-Ch Quote</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Protocols & Benefits -->
+      <div id="bcpmPanel-protocols" class="hidden grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 rounded-xl bg-[#05162A] text-white p-6 space-y-3">
+          <h3 class="text-base font-bold text-amber-300">Communication Protocols &amp; DCIM / SCADA Integration</h3>
+          <ul class="space-y-2 text-xs text-slate-200 leading-relaxed">
+            <li>&bull; <strong>Webserver &amp; REST APIs:</strong> Built-in web UI for remote setup, live telemetry &amp; data sharing at every layer.</li>
+            <li>&bull; <strong>Modbus RTU / TCP:</strong> Native compatibility with BMS, SCADA, and industrial automation platforms.</li>
+            <li>&bull; <strong>SNMP v1 / v2c / v3:</strong> Seamless integration with enterprise NMS and DCIM suites.</li>
+            <li>&bull; <strong>MQTT:</strong> Lightweight publish/subscribe telemetry for IoT and cloud dashboards.</li>
+            <li>&bull; <strong>Syslog &amp; Dual Gigabit Ethernet:</strong> Centralized event/alarm logging with redundant network connectivity.</li>
+          </ul>
+          <div class="pt-3 border-t border-slate-700 grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[#0B2340]">
+              <div class="font-bold text-emerald-300">No-Load Voltage Detection</div>
+              <p class="text-slate-300 mt-0.5">Accurately reports breaker switching status even when no load is connected.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[#0B2340]">
+              <div class="font-bold text-emerald-300">Out-of-Band Wireless</div>
+              <p class="text-slate-300 mt-0.5">Optional isolated wireless telemetry keeps monitoring alive during network faults.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5">
+            <h4 class="text-sm font-bold text-[#05162A]">Enhanced Uptime</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Spot overloaded circuits, voltage sags, and power factor degradation before they escalate into costly IT outages.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5">
+            <h4 class="text-sm font-bold text-[#05162A]">Energy Efficiency (ISO 50001)</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Eliminate energy waste across thousands of monitored circuits and align reporting with ISO 50001 sustainability goals.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5">
+            <h4 class="text-sm font-bold text-[#05162A]">Evidence-Based Planning</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Identify underutilized circuits and forecast power capacity upgrades using real historical data instead of nameplate estimates.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-5">
+            <h4 class="text-sm font-bold text-[#05162A]">Rack-Level Visibility</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Balance three-phase loads, enforce tenant power budgets, and isolate server-group anomalies immediately.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: GA Drawings -->
+      <div id="bcpmPanel-drawings" class="hidden space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <button type="button" onclick="openLightbox('assets/bcpm_ga_64ch.png', 'GA Drawing · Sheet 01', '64-Channel BCPM DataConcentrator', 'Master unit with 64 CT screw-terminal inputs (4×16), Dual Gigabit Ethernet (1000Base-T), Slave Input, Fuse, Power ON LED, and 230V AC inlet.')" class="group text-left rounded-xl bg-white border border-slate-200 hover:border-[#05162A] overflow-hidden corp-shadow">
+            <img src="assets/bcpm_ga_64ch.png" alt="64-Channel BCPM GA Drawing" class="w-full h-56 object-contain bg-white p-2" />
+            <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#05162A] group-hover:text-[#C27024]">64-Channel BCPM GA Drawing</span>
+              <span class="text-[10px] font-mono text-slate-500">Click to zoom</span>
+            </div>
+          </button>
+          <button type="button" onclick="openLightbox('assets/bcpm_ga_32ch.png', 'GA Drawing · Sheet 02', '32-Channel BCPM DataConcentrator', 'Master unit with 32 CT screw-terminal inputs (2×16), Dual Gigabit Ethernet, Slave Input, Fuse, Power ON LED, and 230V AC inlet.')" class="group text-left rounded-xl bg-white border border-slate-200 hover:border-[#05162A] overflow-hidden corp-shadow">
+            <img src="assets/bcpm_ga_32ch.png" alt="32-Channel BCPM GA Drawing" class="w-full h-56 object-contain bg-white p-2" />
+            <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#05162A] group-hover:text-[#C27024]">32-Channel BCPM GA Drawing</span>
+              <span class="text-[10px] font-mono text-slate-500">Click to zoom</span>
+            </div>
+          </button>
+          <button type="button" onclick="openLightbox('assets/bcpm_ga_16ch.png', 'GA Drawing · Sheet 03', '16-Channel BCPM Slave Module', 'Compact expansion slave module with 16 CT inputs, Slave Output, Fuse, Power ON LED, and 230V AC inlet.')" class="group text-left rounded-xl bg-white border border-slate-200 hover:border-[#05162A] overflow-hidden corp-shadow">
+            <img src="assets/bcpm_ga_16ch.png" alt="16-Channel BCPM GA Drawing" class="w-full h-56 object-contain bg-white p-2" />
+            <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#05162A] group-hover:text-[#C27024]">16-Channel BCPM Slave GA Drawing</span>
+              <span class="text-[10px] font-mono text-slate-500">Click to zoom</span>
+            </div>
+          </button>
+          <button type="button" onclick="openLightbox('assets/bcpm_ga_8ch.png', 'GA Drawing · Sheet 04', '8-Channel BCPM Slave Module', 'Ultra-compact expansion slave module with 8 CT inputs, Slave Output, Fuse, Power ON LED, and 230V AC inlet.')" class="group text-left rounded-xl bg-white border border-slate-200 hover:border-[#05162A] overflow-hidden corp-shadow">
+            <img src="assets/bcpm_ga_8ch.png" alt="8-Channel BCPM GA Drawing" class="w-full h-56 object-contain bg-white p-2" />
+            <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#05162A] group-hover:text-[#C27024]">8-Channel BCPM Slave GA Drawing</span>
+              <span class="text-[10px] font-mono text-slate-500">Click to zoom</span>
+            </div>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <span class="text-xs text-slate-500">Note: Connector positioning may vary slightly during final production.</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="downloadDoc('bcpm_catalog')" class="px-4 py-2 rounded-lg bg-[#05162A] text-white text-xs font-semibold">Download Full Catalog PDF</button>
+            <button type="button" onclick="downloadDoc('bcpm_ga')" class="px-4 py-2 rounded-lg bg-[#C27024] text-white text-xs font-semibold">Download Complete GA PDF (4 Sheets)</button>
           </div>
         </div>
       </div>
@@ -1055,7 +1289,7 @@
           <p class="mt-2 text-slate-600 text-sm max-w-2xl">Download tender-ready datasheets, customer manuals, CE LVD certification, batch factory test reports, and REST API documentation.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="filterDocs('all')" data-doccat="all" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white">All Docs (11)</button>
+          <button type="button" onclick="filterDocs('all')" data-doccat="all" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-[#05162A] text-white">All Docs (13)</button>
           <button type="button" onclick="filterDocs('cert')" data-doccat="cert" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Certs &amp; Matrix</button>
           <button type="button" onclick="filterDocs('datasheet')" data-doccat="datasheet" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Datasheets</button>
           <button type="button" onclick="filterDocs('manual')" data-doccat="manual" class="doc-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Manuals &amp; API</button>
@@ -1743,6 +1977,20 @@
       { adv: true,  metric: 'Local Engineering & Lead Time', smg: 'Direct Chennai Engineering Desk · Rapid Make-in-India', compX: 'Distributor / Regional Support', compY: 'Regional Support · Import Lead Times' }
     ];
 
+
+    function setBcpmTab(tab) {
+      document.querySelectorAll('.bcpm-tab').forEach(btn => {
+        const active = btn.getAttribute('data-bcpmtab') === tab;
+        btn.className = active
+          ? 'bcpm-tab px-4 py-2 rounded-lg text-xs font-semibold bg-[#05162A] text-white'
+          : 'bcpm-tab px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200';
+      });
+      ['arch', 'modules', 'protocols', 'drawings'].forEach(id => {
+        const el = document.getElementById('bcpmPanel-' + id);
+        if (el) el.classList.toggle('hidden', id !== tab);
+      });
+    }
+
     function filterBenchmark(mode) {
       document.querySelectorAll('.bm-filter').forEach(btn => {
         const active = btn.getAttribute('data-bm') === mode;
@@ -1772,7 +2020,9 @@
       { id: 'ds_basic', cat: 'datasheet', tag: 'Datasheet · Analogue/Basic', title: '32A 1-Phase Basic Rack PDU Datasheet', file: 'Smagtronics_32A_1Phase_Rack_PDU_NoMetering_NoLock_Datasheetss.pdf', desc: 'Reliable 30-outlet basic rack PDU (SMG-PDU-32A-1PH-O30-A24-B06-M0-N0-O) for standard power distribution.', highlights: ['24 × C13 + 6 × C19 outlets', 'Hydraulic-magnetic overload protection'] },
       { id: 'manual_v1', cat: 'manual', tag: 'Customer Manual · 25 Pages', title: 'SmagRack iPDU Customer Manual V1.0', file: 'Smagrack I-Pdu Customer Manual V1.pdf', desc: 'Complete web UI & operational guide covering Power Rack View, Outlet Groups, Sequencing, SNMPv3, Traps, Syslog, NTP & RADIUS.', highlights: ['Covers SMG-iPDU-64A-1PH-O38-A32-B4-D2-MY-NY-OV', 'Default management HTTPS port :8443'] },
       { id: 'api_docs', cat: 'manual', tag: 'REST API · 3 Pages', title: 'SmagRack Controller REST API Endpoints', file: 'SmagRacks_Controller_REST_API_Endpoints.pdf', desc: 'Developer reference for /api/v1 HTTPS endpoints covering outlet control, phase telemetry, sensors, and system diagnostics.', highlights: ['HTTPS :8443/api/v1 JSON endpoints', 'DCIM & automated provisioning ready'] },
-      { id: 'log_rec', cat: 'manual', tag: 'Software Guide · 12 Pages', title: 'SmagRack Log Recorder Utility Guide', file: 'SMAGRACK_LOG_RECORDER.pdf', desc: 'Documentation for automated .jsonl power telemetry recording, 1x/2x/5x playback, and CSV/JSONL export.', highlights: ['Continuous power & fault event capture', 'Audit-ready CSV & JSONL export'] }
+      { id: 'log_rec', cat: 'manual', tag: 'Software Guide · 12 Pages', title: 'SmagRack Log Recorder Utility Guide', file: 'SMAGRACK_LOG_RECORDER.pdf', desc: 'Documentation for automated .jsonl power telemetry recording, 1x/2x/5x playback, and CSV/JSONL export.', highlights: ['Continuous power & fault event capture', 'Audit-ready CSV & JSONL export'] },
+      { id: 'bcpm_catalog', cat: 'datasheet', tag: 'BCPM Catalog · 10 Pages', title: 'Branch Circuit Power Monitoring (BCPM) Catalog', file: 'SmagTronics_Branch_Circuit_Power_Monitoring_Catalog_for_DataCenters.pdf', desc: 'Complete catalog for the Smagtronics DataConcentrator & CT monitoring package (up to 2,395 CTs across 32 units, 64 inputs/unit).', highlights: ['Retrofit split-core CTs & 120-circuit HD monitor', 'Modbus RTU/TCP, SNMPv3, REST, MQTT & Syslog', 'ISO 50001 energy tracking & proactive alarms'] },
+      { id: 'bcpm_ga', cat: 'datasheet', tag: 'GA Drawings · 4 Sheets', title: 'BCPM DataConcentrator GA Drawings (64/32/16/8-Ch)', file: 'SmagTronics_GADrawing_Representation_DataConcentratorModules.pdf', desc: 'Engineering General Arrangement drawings for 64-Ch Master, 32-Ch Master, 16-Ch Slave, and 8-Ch Slave BCPM modules.', highlights: ['Dual Ethernet (1000Base-T) on 64/32-Ch masters', '230V AC fused inlet, Power ON LED & Slave bus'] }
     ];
 
     let activeDocForModal = null;
